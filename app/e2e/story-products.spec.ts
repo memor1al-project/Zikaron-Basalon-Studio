@@ -47,10 +47,6 @@ test.describe("the example story's products", () => {
 
 test.describe("the example story's products, in Hebrew", () => {
   test("the presentation has no English section titles", async ({ page }) => {
-    // KNOWN BUG while the products i18n work lands: the Hebrew export still carries the
-    // wizard's English section titles. test.fail() keeps the suite green and turns into an
-    // "unexpected pass" the moment it is fixed - then delete this line.
-    test.fail(true, "Hebrew export still contains English section titles");
     await page.goto(`/he/presentation/examples/${VIDEO}/story`);
     const download = page.waitForEvent("download");
     await page.getByRole("button", { name: /מצגת/ }).first().click();
@@ -63,10 +59,6 @@ test.describe("the example story's products, in Hebrew", () => {
   });
 
   test("the article is right-to-left with no English section titles", async ({ page }) => {
-    // KNOWN BUG while the products i18n work lands: the Hebrew export still carries the
-    // wizard's English section titles. test.fail() keeps the suite green and turns into an
-    // "unexpected pass" the moment it is fixed - then delete this line.
-    test.fail(true, "Hebrew export still contains English section titles");
     await page.goto(`/he/presentation/examples/${VIDEO}/story`);
     const download = page.waitForEvent("download");
     await page.getByRole("button", { name: /כתבה/ }).first().click();
@@ -75,7 +67,7 @@ test.describe("the example story's products, in Hebrew", () => {
     expect(file.suggestedFilename()).toMatch(/\.html$/);
     const html = htmlOf(await downloadBytes(file));
     expect(html).toContain('dir="rtl"');
-    expect(html).toMatch(/<html [^>]*lang="(he|Hebrew)"/i);
+    expect(html).toMatch(/<html [^>]*lang="he"/);
     for (const title of ENGLISH_SECTION_TITLES) expect(html, title).not.toContain(title);
   });
 });

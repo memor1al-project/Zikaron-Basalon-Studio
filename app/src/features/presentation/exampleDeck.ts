@@ -21,9 +21,9 @@ export function exampleDeck(story: ExampleStoryFile, sourceUrl: string, t: Trans
     if (answered.length === 0) continue;
 
     slides.push({
-      title: section.title,
-      bullets: answered.map((a) => ({ label: a.label, text: truncate(a.answer.trim(), 180) })),
-      notes: answered.map((a) => `${a.label}\n${a.answer.trim()}`).join("\n\n"),
+      title: t(section.title),
+      bullets: answered.map((a) => ({ label: t(a.label), text: truncate(a.answer.trim(), 180) })),
+      notes: answered.map((a) => `${t(a.label)}\n${a.answer.trim()}`).join("\n\n"),
     });
   }
 

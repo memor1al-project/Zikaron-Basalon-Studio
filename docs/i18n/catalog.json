@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-16T19:24:25.455Z",
+  "generated": "2026-12-16T19:59:16.324Z",
   "sourceLocale": "en",
   "locales": [
     "he"
   ],
   "counts": {
-    "strings": 479,
-    "he": 479
+    "strings": 480,
+    "he": 480
   },
   "entries": [
     {
@@ -2974,6 +2974,19 @@
       "screen": "Testimony navigator",
       "translations": {
         "he": "העדות הזו פורקה לאחור דרך אותן שאלות שאשף האיסוף שואל. כל תשובה מקשרת לפרק שממנו היא נלקחה — פתחו אחת כדי לצפות באותו רגע. שאלות שנותרו ריקות הן כאלה שהקלטה לבדה לא יכולה לענות עליהן; אלה החלקים שהמשפחה מביאה בעצמה."
+      }
+    },
+    {
+      "text": "Watch from {time}",
+      "usedIn": [
+        {
+          "file": "app/src/features/testimony/ExampleStoryPanel.tsx",
+          "line": 129
+        }
+      ],
+      "screen": "Testimony navigator",
+      "translations": {
+        "he": "צפייה מ-{time}"
       }
     },
     {
@@ -6677,6 +6690,31 @@
       "expression": "text"
     },
     {
+      "file": "app/src/features/presentation/exampleArticle.ts",
+      "line": 30,
+      "expression": "section.title"
+    },
+    {
+      "file": "app/src/features/presentation/exampleArticle.ts",
+      "line": 32,
+      "expression": "answer.label"
+    },
+    {
+      "file": "app/src/features/presentation/exampleDeck.ts",
+      "line": 24,
+      "expression": "section.title"
+    },
+    {
+      "file": "app/src/features/presentation/exampleDeck.ts",
+      "line": 25,
+      "expression": "a.label"
+    },
+    {
+      "file": "app/src/features/presentation/exampleDeck.ts",
+      "line": 26,
+      "expression": "a.label"
+    },
+    {
       "file": "app/src/features/products/localize.ts",
       "line": 9,
       "expression": "template"
@@ -6700,6 +6738,11 @@
       "file": "app/src/features/report/IssueReporter.tsx",
       "line": 321,
       "expression": "KIND_LABELS[r.kind] ?? r.kind"
+    },
+    {
+      "file": "app/src/features/testimony/ExampleStoryPanel.tsx",
+      "line": 75,
+      "expression": "section.title"
     },
     {
       "file": "app/src/features/testimony/ExampleStoryPanel.tsx",
@@ -7793,12 +7836,6 @@
       "line": 170,
       "text": "The wizard lets you attach moments to a story. Here each chapter has become one — this is what\n            the events list would look like for this testimony.",
       "kind": "markup"
-    },
-    {
-      "file": "app/src/features/testimony/ExampleStoryPanel.tsx",
-      "line": 64,
-      "text": "section.title",
-      "kind": "label"
     },
     {
       "file": "app/src/features/testimony/ExampleStoryPanel.tsx",

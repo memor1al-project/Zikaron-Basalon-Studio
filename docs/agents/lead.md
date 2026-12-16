@@ -27,9 +27,8 @@ All four agents merged. Pipeline green on 2026-12-16: tsc clean, lint 0 errors, 
 fails, coverage statements 47.6% / branches 39.0% / functions 40.0% / lines 47.7% (from 0), e2e 20 public + 8
 emulator specs pass, build OK. Committed on `fix/first-user-feedback` and opened as a PR.
 
-**Exact next step:** watch the PR's CI (the new `e2e` job has not run on GitHub yet). Then work through the source
-bugs in Discoveries, starting with the Hebrew gaps on `/he/.../story` (two `test.fail()` specs in
-`app/e2e/story-products.spec.ts` turn into unexpected passes once fixed: remove the marker).
+**Exact next step:** watch the PR's CI (the new `e2e` job has not run on GitHub yet). Merge it once green (user authorized
+2026-12-16). Then work through the remaining source bugs in Discoveries.
 
 ## Discoveries
 - There were no tests at all before 2026-12-16. CI only ran type-check, build and lint.
@@ -43,7 +42,8 @@ bugs in Discoveries, starting with the Hebrew gaps on `/he/.../story` (two `test
   GEDCOM `CONC` loses a leading space (`gedcom.ts:125`); `reportStore.selectorFor` emits an unmatched selector;
   `removeLocalMaterialImpl` keeps `extracted_text`; `completeEmailSignInIfPresent` is never called (email-link
   sign-in does nothing); nested `<a>` in `AppSidebar`; `firestore.rules` `get()` on a missing parent story doc gives
-  "Null value error" on `/profile`; Hebrew gaps on `/he/.../story` and the example exports (`lang="Hebrew"`).
+  "Null value error" on `/profile`; the "Saved." note in `StorySectionPage.tsx:205` isn't translated. (The Hebrew
+  gaps in the example story and its exports were fixed 2026-12-16.)
 - This drive writes `._*` AppleDouble stubs. Vitest, Playwright and the i18n catalog ignore them; before
   `npx tsc -b` run `find app/src app/e2e -name '._*' -delete`.
 - The firestore emulator needs Java 21: `JAVA_HOME=/opt/homebrew/opt/openjdk@21`.
@@ -66,3 +66,7 @@ bugs in Discoveries, starting with the Hebrew gaps on `/he/.../story` (two `test
   Reviewed the `firebase.ts` emulator gate (build-time `VITE_USE_EMULATORS`) and `ci.yml`: OK. The i18n catalog now
   skips tests and `._` stubs. Added release 0.12.0, bumped `current.json`, updated features.json (article is HTML).
   Full pipeline green; committed and opened the PR.
+- 2026-12-16: user asked to fix the example story's Hebrew titles. `exampleDeck`/`exampleArticle` and
+  `ExampleStoryPanel` now pass section titles and questions through `t`; "Watch from {time}" translated;
+  `languageTag()` maps "Hebrew" to `he`. Removed the two `test.fail()` markers; 421 tests, lines 48.1%. User asked
+  to merge PR #1 once green.

@@ -6,7 +6,7 @@
     "Choosing files no longer insists on a folder, and a browser without folder access can still connect a folder from this device.",
     "Google Drive stays connected past the first hour, single files can be picked from a Drive folder, and every Drive error says what happened in the interface language.",
     "Links can be added as materials. YouTube testimonies play inside the Studio through youtube-nocookie.com.",
-    "The deck and the article follow the interface language. In Hebrew the deck runs right to left.",
+    "The deck and the article follow the interface language, including the example stories' section titles and questions. In Hebrew the deck runs right to left.",
     "The article downloads as a web page that opens in any browser, instead of a Markdown file.",
     "Text under the family tree is darker and easier to read."
   ]

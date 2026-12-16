@@ -11,8 +11,8 @@ import { identity, type Translate } from "../products/localize";
  * An article that silently omitted them would read as a complete story and teach the
  * opposite lesson.
  *
- * The story's own text stays in its own language; `t` only translates the fixed strings
- * around it, and should be Hebrew when the story is.
+ * The story's own text stays in its own language. `t` translates the fixed strings around
+ * it and the wizard's section titles and questions, and should be Hebrew when the story is.
  */
 export function exampleArticleBlocks(story: ExampleStoryFile, sourceUrl: string, t: Translate = identity): ArticleBlock[] {
   const out: ArticleBlock[] = [{ kind: "h1", text: story.title }];
@@ -27,9 +27,9 @@ export function exampleArticleBlocks(story: ExampleStoryFile, sourceUrl: string,
   );
 
   for (const section of story.sections) {
-    out.push({ kind: "h2", text: section.title });
+    out.push({ kind: "h2", text: t(section.title) });
     for (const answer of section.answers) {
-      out.push({ kind: "question", text: answer.label });
+      out.push({ kind: "question", text: t(answer.label) });
       const text = answer.answer.trim();
       out.push(text ? { kind: "p", text } : { kind: "note", text: t("Not addressed in this recording.") });
     }
@@ -53,7 +53,16 @@ export function exampleArticle(story: ExampleStoryFile, sourceUrl: string, t: Tr
 export function exampleArticleHtml(story: ExampleStoryFile, sourceUrl: string, t: Translate = identity): string {
   return toHtml(exampleArticleBlocks(story, sourceUrl, t), {
     title: story.title,
-    lang: story.language || (story.dir === "rtl" ? "he" : "en"),
+    lang: languageTag(story),
     dir: story.dir,
   });
+}
+
+/** The story files name their language in English ("Hebrew"); HTML wants a BCP 47 tag. */
+export function languageTag(story: Pick<ExampleStoryFile, "language" | "dir">): string {
+  const name = (story.language || "").trim().toLowerCase();
+  if (name === "hebrew" || name === "he" || name === "iw") return "he";
+  if (name === "english" || name === "en") return "en";
+  if (/^[a-z]{2,3}(-[a-z0-9]+)*$/i.test(story.language ?? "")) return story.language;
+  return story.dir === "rtl" ? "he" : "en";
 }
