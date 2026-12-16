@@ -1,14 +1,66 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Navigate } from "react-router-dom";
-import { sendEmailSignInLink, signInWithGoogle, useAuth } from "./useAuth";
+import {
+  completeEmailSignIn,
+  emailLinkErrorMessage,
+  isEmailSignInLink,
+  sendEmailSignInLink,
+  signInWithGoogle,
+  storedEmailForSignIn,
+  useAuth,
+} from "./useAuth";
 import { GalleryBackground } from "./GalleryBackground";
+import { useT } from "../../i18n";
+
+/**
+ * Where an emailed link stands when the page opens from one.
+ * - completing: the address is known (asked for in this browser), signing in now.
+ * - needs-email: opened on another device or browser, so the address has to be typed
+ *   again; Firebase checks it against the one the link was sent to.
+ */
+type LinkStage = "none" | "completing" | "needs-email";
+
+function initialLinkStage(): LinkStage {
+  if (!isEmailSignInLink()) return "none";
+  return storedEmailForSignIn() ? "completing" : "needs-email";
+}
+
+/** A used or failed link's one-time code shouldn't stay in the address bar or history. */
+function dropLinkFromUrl() {
+  window.history.replaceState(window.history.state, "", window.location.pathname);
+}
 
 export function SignIn() {
+  const t = useT();
   const { user, loading } = useAuth();
   const [email, setEmail] = useState("");
   const [linkSent, setLinkSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [linkStage, setLinkStage] = useState<LinkStage>(initialLinkStage);
+  const [confirmEmail, setConfirmEmail] = useState("");
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (linkStage !== "completing") return;
+    const stored = storedEmailForSignIn();
+    if (!stored) return;
+    let cancelled = false;
+    completeEmailSignIn(stored).then(
+      () => dropLinkFromUrl(),
+      (err: unknown) => {
+        dropLinkFromUrl();
+        if (cancelled) return;
+        setError(emailLinkErrorMessage(err));
+        setLinkStage("none");
+      }
+    );
+    return () => {
+      cancelled = true;
+    };
+    // Runs once for the link the page opened with.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (loading) return null;
   if (user) return <Navigate to="/profile" replace />;
@@ -16,9 +68,36 @@ export function SignIn() {
   async function handleEmailSubmit(e: FormEvent) {
     e.preventDefault();
     setSending(true);
-    await sendEmailSignInLink(email);
-    setSending(false);
-    setLinkSent(true);
+    setError(null);
+    try {
+      await sendEmailSignInLink(email);
+      setLinkSent(true);
+    } catch {
+      setError("Couldn't send the link. Check the address and try again.");
+    } finally {
+      setSending(false);
+    }
+  }
+
+  async function handleConfirmSubmit(e: FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setLinkStage("completing");
+    try {
+      await completeEmailSignIn(confirmEmail);
+      dropLinkFromUrl();
+    } catch (err) {
+      const message = emailLinkErrorMessage(err);
+      setError(message);
+      // A wrong address can be retyped; an expired or used link can't be saved.
+      const code = (err as { code?: string } | null)?.code ?? "";
+      if (code === "auth/invalid-email" || code === "auth/missing-email") {
+        setLinkStage("needs-email");
+      } else {
+        dropLinkFromUrl();
+        setLinkStage("none");
+      }
+    }
   }
 
   async function handleGoogleClick() {
@@ -125,15 +204,15 @@ export function SignIn() {
                 fontWeight: 700,
               }}
             >
-              Sign in
+              {t("Sign in")}
             </span>
           </div>
 
           <h1 style={{ fontSize: 26, lineHeight: 1.25, marginBottom: 10 }}>
-            Welcome back to your story.
+            {t("Welcome back to your story.")}
           </h1>
           <p style={{ fontSize: 14.5, lineHeight: 1.6, color: "var(--ink-soft)", marginBottom: 28 }}>
-            Sign in to continue gathering, or start a new one.
+            {t("Sign in to continue gathering, or start a new one.")}
           </p>
 
           <button
@@ -143,7 +222,7 @@ export function SignIn() {
             style={{ width: "100%" }}
           >
             {googleLoading ? <span className="spinner" /> : <GoogleGIcon />}
-            {googleLoading ? "Opening Google..." : "Continue with Google"}
+            {googleLoading ? t("Opening Google...") : t("Continue with Google")}
           </button>
 
           <div
@@ -157,11 +236,39 @@ export function SignIn() {
             }}
           >
             <span style={{ flex: 1, height: 1, background: "var(--line)" }} />
-            or
+            {t("or")}
             <span style={{ flex: 1, height: 1, background: "var(--line)" }} />
           </div>
 
-          {linkSent ? (
+          {error && (
+            <p role="alert" style={{ fontSize: 13, color: "var(--accent-deep)", marginBottom: 12 }}>
+              {t(error)}
+            </p>
+          )}
+
+          {linkStage === "completing" ? (
+            <p role="status" style={{ display: "flex", alignItems: "center", gap: 9, fontSize: 13.5 }}>
+              <span className="spinner" />
+              {t("Signing you in...")}
+            </p>
+          ) : linkStage === "needs-email" ? (
+            <form onSubmit={handleConfirmSubmit} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <label htmlFor="confirm-email" style={{ fontSize: 13.5 }}>
+                {t("You opened the link in a different browser. Type the email address you asked for it with.")}
+              </label>
+              <input
+                id="confirm-email"
+                type="email"
+                required
+                placeholder="you@example.com"
+                value={confirmEmail}
+                onChange={(e) => setConfirmEmail(e.target.value)}
+              />
+              <button type="submit" className="btn-secondary">
+                {t("Finish signing in")}
+              </button>
+            </form>
+          ) : linkSent ? (
             <div
               style={{
                 display: "flex",
@@ -174,7 +281,7 @@ export function SignIn() {
             >
               <CheckIcon />
               <span style={{ fontSize: 13, color: "var(--ink)" }}>
-                Check your email for a sign-in link.
+                {t("Check your email for a sign-in link.")}
               </span>
             </div>
           ) : (
@@ -188,7 +295,7 @@ export function SignIn() {
               />
               <button type="submit" disabled={sending} className="btn-secondary">
                 {sending && <span className="spinner" style={{ marginRight: 8 }} />}
-                {sending ? "Sending..." : "Email me a sign-in link"}
+                {sending ? t("Sending...") : t("Email me a sign-in link")}
               </button>
             </form>
           )}
@@ -206,7 +313,7 @@ export function SignIn() {
           color: "var(--ink-soft)",
         }}
       >
-        A joint initiative to help families and hosts gather and share their story, with care.
+        {t("A joint initiative to help families and hosts gather and share their story, with care.")}
       </footer>
     </div>
   );

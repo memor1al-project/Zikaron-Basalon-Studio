@@ -143,13 +143,31 @@ export const localFsProvider: StorageProvider = {
   },
 };
 
+/**
+ * The id a file from the <input> fallback gets: its path within the chosen folder, the
+ * same key a scan of that folder would give it (scanDirectory). A folder input reports
+ * "Folder/sub/scan001.jpg" as webkitRelativePath; the leading folder name is dropped. Plain
+ * file picks have no relative path and use the name. Returns null for anything inside a
+ * hidden or system folder, which a scan would skip too.
+ */
+export function fallbackIdFor(file: File): string | null {
+  const relative = (file as File & { webkitRelativePath?: string }).webkitRelativePath ?? "";
+  const parts = relative.split("/").filter(Boolean);
+  if (parts.length < 2) return isMaterialFile(file.name) ? file.name : null;
+  const within = parts.slice(1);
+  if (!within.every((part) => isMaterialFile(part))) return null;
+  return within.join("/");
+}
+
 /** Used by the drag-and-drop / <input> fallback path. */
 export function registerLocalFiles(files: FileList | File[]) {
   directoryHandle = null;
   fileHandles.clear();
   for (const file of Array.from(files)) {
-    if (!isMaterialFile(file.name)) continue;
-    fileHandles.set(file.name, file);
+    // Keyed by path, not bare filename: two subfolders each holding a "scan001.jpg" are
+    // two different materials, and name-keying silently kept one.
+    const id = fallbackIdFor(file);
+    if (id) fileHandles.set(id, file);
   }
 }
 

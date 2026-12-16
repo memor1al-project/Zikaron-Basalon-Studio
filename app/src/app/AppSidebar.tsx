@@ -226,16 +226,14 @@ export function AppSidebar({ current, profileDone, signedIn = true }: AppSidebar
 
       <div style={{ padding: "0 12px", marginTop: 8 }}>
         <div style={{ height: 1, background: "var(--line)", margin: "4px 8px 14px" }} />
-        <Link to="/presentation/examples" style={{ color: "inherit" }}>
-          <div
-            style={{
-              display: "flex",
-              gap: 12,
-              padding: "10px 10px",
-              borderRadius: 10,
-              background: current === "presentation" ? "var(--accent-soft)" : "transparent",
-            }}
-          >
+        {/* Two sibling links (an <a> may not contain another): the row, then the sub-link under it. */}
+        <div
+          style={{
+            borderRadius: 10,
+            background: current === "presentation" ? "var(--accent-soft)" : "transparent",
+          }}
+        >
+          <Link to="/presentation/examples" style={{ color: "inherit", display: "flex", gap: 12, padding: "10px 10px 0" }}>
             <span
               style={{
                 width: 28,
@@ -262,16 +260,15 @@ export function AppSidebar({ current, profileDone, signedIn = true }: AppSidebar
                 {t("Presentation")}
               </div>
               <div style={{ fontSize: 11.5, color: "var(--ink-soft)", marginTop: 2 }}>{t("Example stories")}</div>
-            <Link
-              to="/presentation/conversation"
-              style={{ fontSize: 11.5, color: "var(--ink-soft)", marginTop: 2, display: "block" }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              {t("The conversation")}
-            </Link>
             </div>
-          </div>
-        </Link>
+          </Link>
+          <Link
+            to="/presentation/conversation"
+            style={{ fontSize: 11.5, color: "var(--ink-soft)", display: "block", padding: "2px 10px 10px 50px" }}
+          >
+            {t("The conversation")}
+          </Link>
+        </div>
 
         <Link to="/tutorial" style={{ color: "inherit" }}>
           <div

@@ -18,16 +18,32 @@ service cloud.firestore {
     }
 
     // Stories: the owner has full access; staff can read for review.
+    //
+    // A story lives at stories/{uid}, so the owner is recognised from the path itself. The
+    // ownerUid field is still checked for any story stored under another id. Both reads go
+    // through exists() first: before a new family's story document is written, get() on it
+    // is an error rather than a "no", and every read of stories/{uid}/details failed with
+    // "Null value error" until the story existed (seen on /profile).
     match /stories/{storyId} {
-      allow read: if isSignedIn() && (resource.data.ownerUid == request.auth.uid || isStaff());
-      allow create: if isSignedIn() && request.resource.data.ownerUid == request.auth.uid;
+      function storyPath() {
+        return /databases/$(database)/documents/stories/$(storyId);
+      }
+      function ownsByPath() {
+        return isSignedIn() && request.auth.uid == storyId;
+      }
+      function ownsByField() {
+        return isSignedIn() && exists(storyPath()) && get(storyPath()).data.ownerUid == request.auth.uid;
+      }
+
+      allow read: if ownsByPath() ||
+        (isSignedIn() && resource != null && resource.data.ownerUid == request.auth.uid) || isStaff();
+      allow create: if isSignedIn() && request.resource.data.ownerUid == request.auth.uid &&
+        (storyId == request.auth.uid || !exists(storyPath()));
       allow update, delete: if isSignedIn() && resource.data.ownerUid == request.auth.uid;
 
       match /{subcollection=**} {
-        allow read: if isSignedIn() &&
-          (get(/databases/$(database)/documents/stories/$(storyId)).data.ownerUid == request.auth.uid || isStaff());
-        allow write: if isSignedIn() &&
-          get(/databases/$(database)/documents/stories/$(storyId)).data.ownerUid == request.auth.uid;
+        allow read: if ownsByPath() || ownsByField() || isStaff();
+        allow write: if ownsByPath() || ownsByField();
       }
     }
   }

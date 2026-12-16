@@ -110,6 +110,27 @@ describe("fallback without showDirectoryPicker (the <input> path)", () => {
     expect((await m.localFsProvider.listFiles(conn)).map((f) => f.name)).toEqual(["a.jpg"]);
   });
 
+  it("a folder picked through the fallback input keeps same-named files from different subfolders apart", async () => {
+    const m = await load();
+    const inFolder = (path: string) => {
+      const file = new File([path], path.split("/").at(-1)!, { type: "image/jpeg" });
+      Object.defineProperty(file, "webkitRelativePath", { value: path });
+      return file;
+    };
+    m.registerLocalFiles([
+      inFolder("Family/1940s/scan001.jpg"),
+      inFolder("Family/1950s/scan001.jpg"),
+      inFolder("Family/top.jpg"),
+      inFolder("Family/.hidden/secret.jpg"),
+      inFolder("Family/1940s/._scan001.jpg"),
+    ]);
+    const ids = (await m.localFsProvider.listFiles(conn)).map((f) => f.ref.id).sort();
+    // The same ids a scan of that folder gives, so metadata matches either way.
+    expect(ids).toEqual(["1940s/scan001.jpg", "1950s/scan001.jpg", "top.jpg"]);
+    const blob = await m.localFsProvider.getFileBlob(conn, { providerId: "local", id: "1950s/scan001.jpg" });
+    expect(await blob.text()).toBe("Family/1950s/scan001.jpg");
+  });
+
   it("addLocalFiles adds without clearing and uses bare filenames as ids", async () => {
     const m = await load();
     m.registerLocalFiles([new File(["a"], "a.jpg")]);

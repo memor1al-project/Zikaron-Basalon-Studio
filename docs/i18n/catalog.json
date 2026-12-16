@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-16T19:59:16.324Z",
+  "generated": "2026-12-16T20:16:51.242Z",
   "sourceLocale": "en",
   "locales": [
     "he"
   ],
   "counts": {
-    "strings": 480,
-    "he": 480
+    "strings": 498,
+    "he": 498
   },
   "entries": [
     {
@@ -2048,19 +2048,6 @@
       }
     },
     {
-      "text": "Saved.",
-      "usedIn": [
-        {
-          "file": "app/src/features/familytree/FamilyTreePage.tsx",
-          "line": 370
-        }
-      ],
-      "screen": "Family tree",
-      "translations": {
-        "he": "נשמר."
-      }
-    },
-    {
       "text": "Search people already in the tree",
       "usedIn": [
         {
@@ -2281,7 +2268,7 @@
       "usedIn": [
         {
           "file": "app/src/app/AppSidebar.tsx",
-          "line": 312
+          "line": 309
         }
       ],
       "screen": "Navigation and chrome",
@@ -2307,7 +2294,7 @@
       "usedIn": [
         {
           "file": "app/src/app/AppSidebar.tsx",
-          "line": 394
+          "line": 391
         }
       ],
       "screen": "Navigation and chrome",
@@ -2333,7 +2320,7 @@
       "usedIn": [
         {
           "file": "app/src/app/AppSidebar.tsx",
-          "line": 264
+          "line": 262
         },
         {
           "file": "app/src/features/presentation/ExampleStoriesPage.tsx",
@@ -2363,7 +2350,7 @@
       "usedIn": [
         {
           "file": "app/src/app/AppSidebar.tsx",
-          "line": 351
+          "line": 348
         },
         {
           "file": "app/src/features/resources/ResourcesPage.tsx",
@@ -2380,7 +2367,7 @@
       "usedIn": [
         {
           "file": "app/src/app/AppSidebar.tsx",
-          "line": 309
+          "line": 306
         }
       ],
       "screen": "Navigation and chrome",
@@ -2393,7 +2380,7 @@
       "usedIn": [
         {
           "file": "app/src/app/AppSidebar.tsx",
-          "line": 354
+          "line": 351
         }
       ],
       "screen": "Navigation and chrome",
@@ -2406,7 +2393,7 @@
       "usedIn": [
         {
           "file": "app/src/app/AppSidebar.tsx",
-          "line": 396
+          "line": 393
         }
       ],
       "screen": "Navigation and chrome",
@@ -2436,7 +2423,7 @@
       "usedIn": [
         {
           "file": "app/src/app/AppSidebar.tsx",
-          "line": 262
+          "line": 260
         },
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
@@ -2483,7 +2470,11 @@
       "usedIn": [
         {
           "file": "app/src/app/AppSidebar.tsx",
-          "line": 425
+          "line": 422
+        },
+        {
+          "file": "app/src/features/auth/SignIn.tsx",
+          "line": 207
         }
       ],
       "screen": "Navigation and chrome",
@@ -2496,7 +2487,7 @@
       "usedIn": [
         {
           "file": "app/src/app/AppSidebar.tsx",
-          "line": 410
+          "line": 407
         }
       ],
       "screen": "Navigation and chrome",
@@ -2552,7 +2543,7 @@
       "usedIn": [
         {
           "file": "app/src/app/AppSidebar.tsx",
-          "line": 270
+          "line": 269
         },
         {
           "file": "app/src/features/presentation/ConversationPage.tsx",
@@ -2647,7 +2638,7 @@
       "usedIn": [
         {
           "file": "app/src/app/AppSidebar.tsx",
-          "line": 418
+          "line": 415
         }
       ],
       "screen": "Navigation and chrome",
@@ -2922,6 +2913,240 @@
       "screen": "Registration",
       "translations": {
         "he": "צוות זיכרון בסלון"
+      }
+    },
+    {
+      "text": "A joint initiative to help families and hosts gather and share their story, with care.",
+      "usedIn": [
+        {
+          "file": "app/src/features/auth/SignIn.tsx",
+          "line": 316
+        }
+      ],
+      "screen": "Signing in",
+      "translations": {
+        "he": "יוזמה משותפת שעוזרת למשפחות ולמארחים לאסוף ולשתף את הסיפור שלהם, בזהירות וברגישות."
+      }
+    },
+    {
+      "text": "Check your email for a sign-in link.",
+      "usedIn": [
+        {
+          "file": "app/src/features/auth/SignIn.tsx",
+          "line": 284
+        }
+      ],
+      "screen": "Signing in",
+      "translations": {
+        "he": "בדקו את תיבת הדואר שלכם: שלחנו קישור להתחברות."
+      }
+    },
+    {
+      "text": "Continue with Google",
+      "usedIn": [
+        {
+          "file": "app/src/features/auth/SignIn.tsx",
+          "line": 225
+        }
+      ],
+      "screen": "Signing in",
+      "translations": {
+        "he": "המשך עם Google"
+      }
+    },
+    {
+      "text": "Couldn't reach the server. Check your internet connection and try again.",
+      "usedIn": [
+        {
+          "file": "app/src/features/auth/useAuth.ts",
+          "line": 107
+        }
+      ],
+      "screen": "Signing in",
+      "translations": {
+        "he": "לא הצלחנו להגיע לשרת. בדקו את החיבור לאינטרנט ונסו שוב."
+      }
+    },
+    {
+      "text": "Couldn't send the link. Check the address and try again.",
+      "usedIn": [
+        {
+          "file": "app/src/features/auth/SignIn.tsx",
+          "line": 76
+        }
+      ],
+      "screen": "Signing in",
+      "translations": {
+        "he": "לא הצלחנו לשלוח את הקישור. בדקו את הכתובת ונסו שוב."
+      }
+    },
+    {
+      "text": "Email me a sign-in link",
+      "usedIn": [
+        {
+          "file": "app/src/features/auth/SignIn.tsx",
+          "line": 298
+        }
+      ],
+      "screen": "Signing in",
+      "translations": {
+        "he": "שלחו לי קישור להתחברות"
+      }
+    },
+    {
+      "text": "Finish signing in",
+      "usedIn": [
+        {
+          "file": "app/src/features/auth/SignIn.tsx",
+          "line": 268
+        }
+      ],
+      "screen": "Signing in",
+      "translations": {
+        "he": "סיום ההתחברות"
+      }
+    },
+    {
+      "text": "Opening Google...",
+      "usedIn": [
+        {
+          "file": "app/src/features/auth/SignIn.tsx",
+          "line": 225
+        }
+      ],
+      "screen": "Signing in",
+      "translations": {
+        "he": "פותחים את Google..."
+      }
+    },
+    {
+      "text": "or",
+      "usedIn": [
+        {
+          "file": "app/src/features/auth/SignIn.tsx",
+          "line": 239
+        }
+      ],
+      "screen": "Signing in",
+      "translations": {
+        "he": "או"
+      }
+    },
+    {
+      "text": "Sending...",
+      "usedIn": [
+        {
+          "file": "app/src/features/auth/SignIn.tsx",
+          "line": 298
+        }
+      ],
+      "screen": "Signing in",
+      "translations": {
+        "he": "שולחים..."
+      }
+    },
+    {
+      "text": "Sign in to continue gathering, or start a new one.",
+      "usedIn": [
+        {
+          "file": "app/src/features/auth/SignIn.tsx",
+          "line": 215
+        }
+      ],
+      "screen": "Signing in",
+      "translations": {
+        "he": "התחברו כדי להמשיך לאסוף, או כדי להתחיל סיפור חדש."
+      }
+    },
+    {
+      "text": "Signing you in...",
+      "usedIn": [
+        {
+          "file": "app/src/features/auth/SignIn.tsx",
+          "line": 252
+        }
+      ],
+      "screen": "Signing in",
+      "translations": {
+        "he": "מחברים אתכם..."
+      }
+    },
+    {
+      "text": "Something went wrong signing you in. Please try again.",
+      "usedIn": [
+        {
+          "file": "app/src/features/auth/useAuth.ts",
+          "line": 111
+        }
+      ],
+      "screen": "Signing in",
+      "translations": {
+        "he": "משהו השתבש בהתחברות. נסו שוב."
+      }
+    },
+    {
+      "text": "That isn't the email address the link was sent to. Please check it and try again.",
+      "usedIn": [
+        {
+          "file": "app/src/features/auth/useAuth.ts",
+          "line": 105
+        }
+      ],
+      "screen": "Signing in",
+      "translations": {
+        "he": "זו לא הכתובת שאליה נשלח הקישור. בדקו אותה ונסו שוב."
+      }
+    },
+    {
+      "text": "This sign-in link has expired or was already used. Send yourself a new one below.",
+      "usedIn": [
+        {
+          "file": "app/src/features/auth/useAuth.ts",
+          "line": 102
+        }
+      ],
+      "screen": "Signing in",
+      "translations": {
+        "he": "תוקף הקישור להתחברות פג, או שכבר השתמשו בו. שלחו לעצמכם קישור חדש למטה."
+      }
+    },
+    {
+      "text": "Too many attempts. Please wait a few minutes and try again.",
+      "usedIn": [
+        {
+          "file": "app/src/features/auth/useAuth.ts",
+          "line": 109
+        }
+      ],
+      "screen": "Signing in",
+      "translations": {
+        "he": "יותר מדי ניסיונות. המתינו כמה דקות ונסו שוב."
+      }
+    },
+    {
+      "text": "Welcome back to your story.",
+      "usedIn": [
+        {
+          "file": "app/src/features/auth/SignIn.tsx",
+          "line": 212
+        }
+      ],
+      "screen": "Signing in",
+      "translations": {
+        "he": "ברוכים השבים לסיפור שלכם."
+      }
+    },
+    {
+      "text": "You opened the link in a different browser. Type the email address you asked for it with.",
+      "usedIn": [
+        {
+          "file": "app/src/features/auth/SignIn.tsx",
+          "line": 257
+        }
+      ],
+      "screen": "Signing in",
+      "translations": {
+        "he": "פתחתם את הקישור בדפדפן אחר. הקלידו את כתובת הדואר האלקטרוני שאליה ביקשתם את הקישור."
       }
     },
     {
@@ -5026,6 +5251,23 @@
       }
     },
     {
+      "text": "Saved.",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/StorySectionPage.tsx",
+          "line": 205
+        },
+        {
+          "file": "app/src/features/familytree/FamilyTreePage.tsx",
+          "line": 370
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "נשמר."
+      }
+    },
+    {
       "text": "Saving...",
       "usedIn": [
         {
@@ -6545,6 +6787,11 @@
       "expression": "step.label"
     },
     {
+      "file": "app/src/features/auth/SignIn.tsx",
+      "line": 245,
+      "expression": "error"
+    },
+    {
       "file": "app/src/features/collection/ConnectStep.tsx",
       "line": 49,
       "expression": "text"
@@ -6969,56 +7216,20 @@
     },
     {
       "file": "app/src/features/auth/SignIn.tsx",
-      "line": 62,
+      "line": 136,
       "text": "Zikaron BaSalon",
       "kind": "markup"
     },
     {
       "file": "app/src/features/auth/SignIn.tsx",
-      "line": 72,
+      "line": 146,
       "text": "Story Studio",
       "kind": "markup"
     },
     {
       "file": "app/src/features/auth/SignIn.tsx",
-      "line": 82,
+      "line": 156,
       "text": "zikaronbasalon.com ↗",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/auth/SignIn.tsx",
-      "line": 126,
-      "text": "Sign in",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/auth/SignIn.tsx",
-      "line": 131,
-      "text": "Welcome back to your story.",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/auth/SignIn.tsx",
-      "line": 134,
-      "text": "Sign in to continue gathering, or start a new one.",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/auth/SignIn.tsx",
-      "line": 158,
-      "text": "or",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/auth/SignIn.tsx",
-      "line": 175,
-      "text": "Check your email for a sign-in link.",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/auth/SignIn.tsx",
-      "line": 207,
-      "text": "A joint initiative to help families and hosts gather and share their story, with care.",
       "kind": "markup"
     },
     {
@@ -7535,12 +7746,6 @@
       "file": "app/src/features/collection/SourceTextViewer.tsx",
       "line": 71,
       "text": "Next →",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/collection/StorySectionPage.tsx",
-      "line": 204,
-      "text": "Saved.",
       "kind": "markup"
     },
     {

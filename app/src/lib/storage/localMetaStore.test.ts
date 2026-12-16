@@ -139,10 +139,9 @@ describe("with a connected folder", () => {
     expect(await store.listRemovedKeys()).toEqual(new Set());
   });
 
-  // BUG: the removal UPDATE nulls tags/notes/ai_*/faces/thumbnail but not extracted_text, so a
-  // document's full text outlives its removal ("nothing lingers about a material the family
-  // chose to take out") and reappears on restore. localMetaStore.ts removeLocalMaterialImpl.
-  it.fails("removal also clears the document text extracted from the file", async () => {
+  // Nothing lingers about a material the family chose to take out: the document's full text
+  // used to outlive its removal and reappear on restore.
+  it("removal also clears the document text extracted from the file", async () => {
     const { store } = await setup();
     await store.saveLocalMaterialMeta(
       "a.pdf",

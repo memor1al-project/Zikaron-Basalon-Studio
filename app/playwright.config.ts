@@ -12,9 +12,10 @@ export default defineConfig({
   testDir: "./e2e",
   // macOS leaves "._name" AppleDouble stubs beside files on some volumes; they are not specs.
   testIgnore: "**/._*",
-  // The wizard specs share one emulator and one signed-in user; keep them in order.
+  // The emulator specs share one emulator, and each test wipes it first; run in parallel,
+  // one file's reset deletes another file's signed-in user mid-test. One worker then.
   fullyParallel: false,
-  workers: process.env.CI ? 1 : undefined,
+  workers: process.env.CI || useEmulators ? 1 : undefined,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : [["list"]],

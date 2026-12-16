@@ -36,7 +36,9 @@ All of the above `[x]` items are done and green: `npx vitest run` 46 files, 413 
 
 **Gotcha.** `beforeEach(() => mock.mockReset())` returns the mock, which Vitest treats as a cleanup function and calls after the test. Always use a block body.
 
-### Source bugs found (not fixed)
+### Source bugs found
+All fixed on 2026-12-16 (branch `fix/email-link-sign-in`) except 5, which stays as documented behaviour. See lead.md's Log.
+
 1. `app/src/features/familytree/gedcom.ts:125` (`parseIndividual`, `CONC`) plus `splitLine` (line 20, `value.trim()`) and the per-line `l.trim()` in `parseGedcom`. A `2 CONC  text` value loses its leading space, so words glue together ("Second linecontinued"). Test: `gedcom.test.ts` `it.fails("preserves the leading space of a CONC value")`.
 2. `app/src/features/report/reportStore.ts:153` (`selectorFor`). Reaching an ancestor with an id pushes both that element's tag segment and `#id`, giving `#s > section > ul > li`, which matches nothing (it looks for a `<section>` inside `#s`). Test: `reportStore.test.ts` `it.fails("selectorFor anchors at the nearest ancestor with an id...")`.
 3. `app/src/lib/storage/localMetaStore.ts` `removeLocalMaterialImpl` (line 351). The tombstone UPDATE clears tags, notes, AI fields, faces and thumbnail but not `extracted_text`, so a removed document's full text stays in the sidecar and reappears on restore. The comment says "nothing lingers". Test: `localMetaStore.test.ts` `it.fails("removal also clears the document text extracted from the file")`.
