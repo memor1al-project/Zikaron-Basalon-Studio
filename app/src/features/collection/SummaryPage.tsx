@@ -5,11 +5,11 @@ import { useAuthedUser } from "../../app/guards";
 import { ResourceThumb } from "./ResourceThumb";
 import { MapView, type MapPoint } from "./MapView";
 import { storySections } from "./storySections";
-import { summaryArticle } from "./summaryArticle";
+import { summaryArticleHtml } from "./summaryArticle";
 import { summaryDeck } from "./summaryDeck";
 import { downloadDeck } from "../products/storyDeck";
 import { ArticleIcon, BookletIcon, DeckIcon, ProductsCard } from "../products/ProductsCard";
-import { downloadText, fileStem, printAsBooklet, type StoryProduct } from "../products/storyProducts";
+import { downloadHtml, fileStem, printAsBooklet, type StoryProduct } from "../products/storyProducts";
 import { FamilyTreeChart } from "../familytree/FamilyTreeChart";
 import { getFamilyTree } from "../familytree/familyTreeService";
 import { describeRelations, displayName, lifespan, EMPTY_TREE, type FamilyTree } from "../familytree/familyTree";
@@ -17,10 +17,11 @@ import { getSection, type StoryEvent, type StorySectionData, type StorySectionKe
 import { metaKeyFor, type MaterialMeta } from "./materialsMetaService";
 import { listMetas, removedKeys } from "./metaStore";
 import type { ProviderFile } from "../../lib/storage/types";
-import { useT } from "../../i18n";
+import { useLocale, useT } from "../../i18n";
 
 export function SummaryPage() {
-  const t = useT();
+  const { t, dir } = useLocale();
+  const rtl = dir === "rtl";
   const user = useAuthedUser();
   const { connection, files } = useCollectionSession();
   const [sections, setSections] = useState<Record<StorySectionKey, StorySectionData> | null>(null);
@@ -118,23 +119,25 @@ export function SummaryPage() {
       icon: <DeckIcon />,
       run: async () =>
         downloadDeck(
-          await summaryDeck({ subjectName, sections, tree, files: visibleFiles }),
+          await summaryDeck({ subjectName, sections, tree, files: visibleFiles, t, rtl }),
           `${fileStem(subjectName)}.pptx`
         ),
     },
     {
       id: "article",
       label: t("Article"),
-      hint: t("The same story as text, for an email or a newsletter."),
+      hint: t("The same story as a web page that opens in any browser — copy it into an email or a newsletter."),
       icon: <ArticleIcon />,
       run: () =>
-        downloadText(
-          `${fileStem(subjectName)}.md`,
-          summaryArticle({
+        downloadHtml(
+          `${fileStem(subjectName)}.html`,
+          summaryArticleHtml({
             subjectName,
             sections,
             tree,
             places: mapPoints.map((p) => p.label).filter(Boolean),
+            t,
+            rtl,
           })
         ),
     },

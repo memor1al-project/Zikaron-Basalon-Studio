@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { StoryProduct } from "./storyProducts";
+import { useT } from "../../i18n";
 
 /**
  * The shared "what can I make from this?" card.
@@ -20,6 +21,7 @@ export function ProductsCard({
   products: StoryProduct[];
 }) {
   /** Which product is mid-run, if any — a deck takes a moment to gather its photographs. */
+  const t = useT();
   const [busy, setBusy] = useState<string | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
 
@@ -32,7 +34,7 @@ export function ProductsCard({
     try {
       await product.run();
     } catch {
-      setFailed(`Couldn't make the ${product.label.toLowerCase()}. Try again?`);
+      setFailed(t("Couldn't make the {thing}. Try again?").replace("{thing}", product.label.toLowerCase()));
     } finally {
       setBusy(null);
     }

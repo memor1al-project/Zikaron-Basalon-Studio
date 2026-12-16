@@ -5,7 +5,9 @@
   --bg-cream: oklch(97% 0.014 75);
   --bg-cream-2: oklch(94.5% 0.02 72);
   --ink: oklch(24% 0.025 50);
-  --ink-soft: oklch(45% 0.02 55);
+  /* Darkened from 45% after a first user found secondary text (under the family tree,
+     among others) hard to read against the cream background: ~7:1, AAA for small text. */
+  --ink-soft: oklch(38% 0.02 55);
   --accent: oklch(60% 0.13 45);
   --accent-deep: oklch(46% 0.12 42);
   --accent-soft: oklch(91% 0.035 55);

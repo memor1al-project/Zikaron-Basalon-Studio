@@ -10,7 +10,7 @@ interface CollectionSession {
   /** What was connected last time, from Firestore — null once caught up to the live session. */
   persistedStory: PersistedStory | null | "loading";
   /** Sets the live connection AND remembers it for next time. */
-  connectAndPersist: (conn: StorageConnection, files: ProviderFile[], driveFolderId?: string) => void;
+  connectAndPersist: (conn: StorageConnection, files: ProviderFile[], driveFolderId?: string, driveFileIds?: string[]) => void;
   /** Appends more materials to the current connection (dedupes by ref), for the "+ Add" flow. */
   addFiles: (newFiles: ProviderFile[]) => void;
 }
@@ -26,7 +26,7 @@ export function CollectionSessionProvider({ uid, children }: { uid: string; chil
     getCurrentStory(uid).then(setPersistedStory);
   }, [uid]);
 
-  function connectAndPersist(conn: StorageConnection, newFiles: ProviderFile[], driveFolderId?: string) {
+  function connectAndPersist(conn: StorageConnection, newFiles: ProviderFile[], driveFolderId?: string, driveFileIds?: string[]) {
     setConnection(conn);
     setFiles(newFiles);
     const story: PersistedStory = {
@@ -34,9 +34,11 @@ export function CollectionSessionProvider({ uid, children }: { uid: string; chil
       storageLabel: conn.label,
       fileCount: newFiles.length,
       ...(driveFolderId ? { driveFolderId } : {}),
+      // Firestore rejects undefined, so the field only exists when specific files were chosen.
+      ...(driveFileIds && driveFileIds.length > 0 ? { driveFileIds } : {}),
     };
     setPersistedStory(story);
-    saveStorageConnection(uid, story).catch(() => {
+    saveStorageConnection(uid, story, { resetDriveFileIds: true }).catch(() => {
       // Best-effort — the live session still works even if the remember-for-next-time write fails.
     });
   }

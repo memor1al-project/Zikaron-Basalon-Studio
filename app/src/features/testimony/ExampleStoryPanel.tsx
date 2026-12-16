@@ -72,7 +72,7 @@ export function ExampleStoryPanel({ story, segments, colorFor, segmentHref }: Ex
                   color: "var(--ink)",
                 }}
               >
-                <span style={{ fontSize: 15.5, fontWeight: 600, flex: 1 }}>{section.title}</span>
+                <span style={{ fontSize: 15.5, fontWeight: 600, flex: 1 }}>{t(section.title)}</span>
                 <span
                   style={{
                     fontSize: 11.5,
@@ -126,7 +126,7 @@ export function ExampleStoryPanel({ story, segments, colorFor, segmentHref }: Ex
                                 <Link
                                   key={id}
                                   to={segmentHref(segment)}
-                                  title={`Watch from ${formatTime(segment.startTime)}`}
+                                  title={t("Watch from {time}").replace("{time}", formatTime(segment.startTime))}
                                   style={{
                                     display: "inline-flex",
                                     alignItems: "center",

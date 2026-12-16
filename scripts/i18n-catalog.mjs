@@ -66,8 +66,11 @@ const DATA_SOURCES = [
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) walk(full, out);
-    else if (/\.tsx?$/.test(entry.name)) out.push(full);
+    // Test files and test helpers are not the app's text, and macOS "._" stubs aren't code.
+    if (entry.name.startsWith("._")) continue;
+    if (entry.isDirectory()) {
+      if (entry.name !== "test") walk(full, out);
+    } else if (/\.tsx?$/.test(entry.name) && !/\.test\.tsx?$/.test(entry.name)) out.push(full);
   }
   return out;
 }

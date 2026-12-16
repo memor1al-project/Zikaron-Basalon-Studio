@@ -1,4 +1,4 @@
-export type StorageProviderId = "local" | "google-drive";
+export type StorageProviderId = "local" | "google-drive" | "link";
 
 export interface ProviderFileRef {
   providerId: StorageProviderId;

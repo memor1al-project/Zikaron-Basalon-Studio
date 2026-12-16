@@ -1,9 +1,10 @@
-import { displayName, lifespan, type FamilyTree } from "../familytree/familyTree";
+import { displayName, type FamilyTree } from "../familytree/familyTree";
 import { getObjectUrlFor } from "../../lib/storage/blobUrl";
 import { toDataUrl, type DeckSlide, type DeckSpec } from "../products/storyDeck";
 import { storySections } from "./storySections";
 import type { StorySectionData, StorySectionKey } from "./interviewService";
 import type { ProviderFile } from "../../lib/storage/types";
+import { identity, localLifespan, type Translate } from "../products/localize";
 
 /** Enough for an evening without turning the deck into a slideshow of everything. */
 const MAX_PHOTO_SLIDES = 8;
@@ -21,11 +22,16 @@ export async function summaryDeck({
   sections,
   tree,
   files,
+  t = identity,
+  rtl = false,
 }: {
   subjectName: string;
   sections: Record<StorySectionKey, StorySectionData>;
   tree: FamilyTree;
   files: ProviderFile[];
+  /** Translator for section titles, questions and fixed strings. Defaults to English. */
+  t?: Translate;
+  rtl?: boolean;
 }): Promise<DeckSpec> {
   const subject = tree.people.find((p) => p.isSubject);
   const slides: DeckSlide[] = [];
@@ -37,12 +43,12 @@ export async function summaryDeck({
     if (section.key === closing?.key) continue;
 
     const answered = section.fields
-      .map((field) => ({ label: field.label, text: sections[section.key].answers[field.key]?.trim() }))
+      .map((field) => ({ label: t(field.label), text: sections[section.key].answers[field.key]?.trim() }))
       .filter((a): a is { label: string; text: string } => Boolean(a.text));
 
     if (answered.length > 0) {
       slides.push({
-        title: section.title,
+        title: t(section.title),
         bullets: answered.map((a) => ({ label: a.label, text: truncate(a.text, 180) })),
         // The room sees a readable amount; the host keeps every word.
         notes: answered.map((a) => `${a.label}\n${a.text}`).join("\n\n"),
@@ -51,11 +57,11 @@ export async function summaryDeck({
 
     for (const event of sections[section.key].events) {
       slides.push({
-        title: event.title || "Untitled moment",
+        title: event.title || t("Untitled moment"),
         subtitle: [event.when, event.location].filter(Boolean).join(" · ") || undefined,
         bullets: [
           ...(event.description ? [{ text: truncate(event.description, 240) }] : []),
-          ...(event.people?.length ? [{ label: "Who was here", text: event.people.join(", ") }] : []),
+          ...(event.people?.length ? [{ label: t("Who was here"), text: event.people.join(", ") }] : []),
         ],
         notes: event.description || undefined,
       });
@@ -72,11 +78,11 @@ export async function summaryDeck({
 
   if (closing) {
     const answered = closing.fields
-      .map((field) => ({ label: field.label, text: sections[closing.key].answers[field.key]?.trim() }))
+      .map((field) => ({ label: t(field.label), text: sections[closing.key].answers[field.key]?.trim() }))
       .filter((a): a is { label: string; text: string } => Boolean(a.text));
     if (answered.length > 0) {
       slides.push({
-        title: closing.title,
+        title: t(closing.title),
         bullets: answered.map((a) => ({ label: a.label, text: truncate(a.text, 180) })),
         notes: answered.map((a) => `${a.label}\n${a.text}`).join("\n\n"),
       });
@@ -85,10 +91,12 @@ export async function summaryDeck({
 
   return {
     title: subjectName,
-    subtitle: subject && lifespan(subject) ? lifespan(subject) : undefined,
-    footer: `${subject ? displayName(subject) : subjectName} · Zikaron BaSalon`,
+    subtitle: subject && localLifespan(subject, t) ? localLifespan(subject, t) : undefined,
+    footer: `${subject ? displayName(subject) : subjectName} · ${t("Zikaron BaSalon")}`,
     tree,
     slides,
+    rtl,
+    t,
   };
 }
 

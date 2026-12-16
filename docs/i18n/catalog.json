@@ -1,12 +1,12 @@
 {
-  "generated": "2026-10-30T05:54:06.768Z",
+  "generated": "2026-12-16T19:59:16.324Z",
   "sourceLocale": "en",
   "locales": [
     "he"
   ],
   "counts": {
-    "strings": 430,
-    "he": 430
+    "strings": 480,
+    "he": 480
   },
   "entries": [
     {
@@ -127,6 +127,19 @@
       }
     },
     {
+      "text": "Couldn't reach Google Drive. Check your internet connection and try again.",
+      "usedIn": [
+        {
+          "file": "app/src/lib/storage/driveErrors.ts",
+          "line": 67
+        }
+      ],
+      "screen": "Elsewhere",
+      "translations": {
+        "he": "לא הצלחנו להגיע ל-Google Drive. בדקו את החיבור לאינטרנט ונסו שוב."
+      }
+    },
+    {
       "text": "Describe what you see and what you expected instead.",
       "usedIn": [
         {
@@ -189,6 +202,45 @@
       "screen": "Elsewhere",
       "translations": {
         "he": "חיפוש חופשי"
+      }
+    },
+    {
+      "text": "Google Drive access wasn't granted. Allow read-only access to connect your files.",
+      "usedIn": [
+        {
+          "file": "app/src/lib/storage/driveErrors.ts",
+          "line": 59
+        }
+      ],
+      "screen": "Elsewhere",
+      "translations": {
+        "he": "הגישה ל-Google Drive לא אושרה. אשרו גישה לקריאה בלבד כדי לחבר את הקבצים שלכם."
+      }
+    },
+    {
+      "text": "Google Drive isn't set up for this site yet.",
+      "usedIn": [
+        {
+          "file": "app/src/lib/storage/driveErrors.ts",
+          "line": 51
+        }
+      ],
+      "screen": "Elsewhere",
+      "translations": {
+        "he": "Google Drive עדיין לא הוגדר באתר הזה."
+      }
+    },
+    {
+      "text": "Google's sign-in couldn't load. Check your connection and try again.",
+      "usedIn": [
+        {
+          "file": "app/src/lib/storage/driveErrors.ts",
+          "line": 53
+        }
+      ],
+      "screen": "Elsewhere",
+      "translations": {
+        "he": "חלון ההתחברות של Google לא נטען. בדקו את החיבור לאינטרנט ונסו שוב."
       }
     },
     {
@@ -296,6 +348,19 @@
       }
     },
     {
+      "text": "Something went wrong with Google Drive. Please try again.",
+      "usedIn": [
+        {
+          "file": "app/src/lib/storage/driveErrors.ts",
+          "line": 69
+        }
+      ],
+      "screen": "Elsewhere",
+      "translations": {
+        "he": "משהו השתבש ב-Google Drive. נסו שוב."
+      }
+    },
+    {
       "text": "Switch it off",
       "usedIn": [
         {
@@ -306,6 +371,32 @@
       "screen": "Elsewhere",
       "translations": {
         "he": "לכבות אותו"
+      }
+    },
+    {
+      "text": "That file or folder wasn't found in Google Drive. It may have been moved or deleted.",
+      "usedIn": [
+        {
+          "file": "app/src/lib/storage/driveErrors.ts",
+          "line": 65
+        }
+      ],
+      "screen": "Elsewhere",
+      "translations": {
+        "he": "הקובץ או התיקייה לא נמצאו ב-Google Drive. ייתכן שהועברו או נמחקו."
+      }
+    },
+    {
+      "text": "The Google sign-in window was closed before it finished. Please try again.",
+      "usedIn": [
+        {
+          "file": "app/src/lib/storage/driveErrors.ts",
+          "line": 57
+        }
+      ],
+      "screen": "Elsewhere",
+      "translations": {
+        "he": "חלון ההתחברות של Google נסגר לפני שההתחברות הסתיימה. נסו שוב."
       }
     },
     {
@@ -371,6 +462,45 @@
       "screen": "Elsewhere",
       "translations": {
         "he": "ניסוח"
+      }
+    },
+    {
+      "text": "You don't have permission to open that in Google Drive.",
+      "usedIn": [
+        {
+          "file": "app/src/lib/storage/driveErrors.ts",
+          "line": 63
+        }
+      ],
+      "screen": "Elsewhere",
+      "translations": {
+        "he": "אין לכם הרשאה לפתוח את זה ב-Google Drive."
+      }
+    },
+    {
+      "text": "Your browser blocked Google's sign-in window. Allow pop-ups for this site and try again.",
+      "usedIn": [
+        {
+          "file": "app/src/lib/storage/driveErrors.ts",
+          "line": 55
+        }
+      ],
+      "screen": "Elsewhere",
+      "translations": {
+        "he": "הדפדפן חסם את חלון ההתחברות של Google. אפשרו חלונות קופצים באתר הזה ונסו שוב."
+      }
+    },
+    {
+      "text": "Your Google Drive session expired. Please connect again.",
+      "usedIn": [
+        {
+          "file": "app/src/lib/storage/driveErrors.ts",
+          "line": 61
+        }
+      ],
+      "screen": "Elsewhere",
+      "translations": {
+        "he": "תוקף ההתחברות ל-Google Drive פג. התחברו שוב."
       }
     },
     {
@@ -2310,7 +2440,11 @@
         },
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 116
+          "line": 117
+        },
+        {
+          "file": "app/src/features/presentation/ExampleStoryPage.tsx",
+          "line": 65
         }
       ],
       "screen": "Navigation and chrome",
@@ -2392,7 +2526,7 @@
         },
         {
           "file": "app/src/features/collection/MaterialDetail.tsx",
-          "line": 951
+          "line": 959
         }
       ],
       "screen": "Navigation and chrome",
@@ -2527,6 +2661,10 @@
         {
           "file": "app/src/app/AppSidebar.tsx",
           "line": 126
+        },
+        {
+          "file": "app/src/features/collection/summaryDeck.ts",
+          "line": 95
         },
         {
           "file": "app/src/features/tutorial/TutorialPage.tsx",
@@ -2839,11 +2977,24 @@
       }
     },
     {
+      "text": "Watch from {time}",
+      "usedIn": [
+        {
+          "file": "app/src/features/testimony/ExampleStoryPanel.tsx",
+          "line": 129
+        }
+      ],
+      "screen": "Testimony navigator",
+      "translations": {
+        "he": "צפייה מ-{time}"
+      }
+    },
+    {
       "text": ", along with the catalog.",
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 56
+          "line": 57
         }
       ],
       "screen": "The Collection Wizard",
@@ -2856,7 +3007,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 54
+          "line": 55
         }
       ],
       "screen": "The Collection Wizard",
@@ -2869,7 +3020,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 57
+          "line": 58
         }
       ],
       "screen": "The Collection Wizard",
@@ -2895,7 +3046,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 489
+          "line": 543
         }
       ],
       "screen": "The Collection Wizard",
@@ -2908,7 +3059,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 489
+          "line": 543
         }
       ],
       "screen": "The Collection Wizard",
@@ -2947,7 +3098,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 498
+          "line": 552
         }
       ],
       "screen": "The Collection Wizard",
@@ -2960,7 +3111,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 546
+          "line": 600
         }
       ],
       "screen": "The Collection Wizard",
@@ -2973,7 +3124,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 546
+          "line": 600
         }
       ],
       "screen": "The Collection Wizard",
@@ -3012,7 +3163,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 500
+          "line": 554
         }
       ],
       "screen": "The Collection Wizard",
@@ -3025,7 +3176,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 178
+          "line": 181
         }
       ],
       "screen": "The Collection Wizard",
@@ -3038,7 +3189,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 178
+          "line": 181
         }
       ],
       "screen": "The Collection Wizard",
@@ -3051,7 +3202,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 233
+          "line": 236
         }
       ],
       "screen": "The Collection Wizard",
@@ -3064,7 +3215,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 233
+          "line": 236
         }
       ],
       "screen": "The Collection Wizard",
@@ -3077,7 +3228,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 499
+          "line": 553
         }
       ],
       "screen": "The Collection Wizard",
@@ -3090,7 +3241,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 843
+          "line": 919
         }
       ],
       "screen": "The Collection Wizard",
@@ -3103,7 +3254,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 139
+          "line": 147
         }
       ],
       "screen": "The Collection Wizard",
@@ -3116,7 +3267,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 117
+          "line": 118
         }
       ],
       "screen": "The Collection Wizard",
@@ -3125,11 +3276,63 @@
       }
     },
     {
+      "text": "A YouTube video or web page",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/MaterialsStep.tsx",
+          "line": 857
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "סרטון יוטיוב או דף אינטרנט"
+      }
+    },
+    {
+      "text": "Add",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/MaterialsStep.tsx",
+          "line": 1242
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "הוספה"
+      }
+    },
+    {
+      "text": "Add {n} selected file",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/GoogleDriveConnect.tsx",
+          "line": 198
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "הוספת קובץ אחד שנבחר"
+      }
+    },
+    {
+      "text": "Add {n} selected files",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/GoogleDriveConnect.tsx",
+          "line": 198
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "הוספת {n} קבצים שנבחרו"
+      }
+    },
+    {
       "text": "Add a folder",
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 819
+          "line": 883
         }
       ],
       "screen": "The Collection Wizard",
@@ -3138,11 +3341,32 @@
       }
     },
     {
+      "text": "Add a link",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/MaterialsStep.tsx",
+          "line": 855
+        },
+        {
+          "file": "app/src/features/collection/MaterialsStep.tsx",
+          "line": 1187
+        },
+        {
+          "file": "app/src/features/collection/MaterialsStep.tsx",
+          "line": 1217
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "הוספת קישור"
+      }
+    },
+    {
       "text": "Add a tag and press Enter",
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialDetail.tsx",
-          "line": 391
+          "line": 393
         }
       ],
       "screen": "The Collection Wizard",
@@ -3168,7 +3392,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 813
+          "line": 877
         }
       ],
       "screen": "The Collection Wizard",
@@ -3181,7 +3405,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 830
+          "line": 894
         }
       ],
       "screen": "The Collection Wizard",
@@ -3207,7 +3431,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 357
+          "line": 410
         }
       ],
       "screen": "The Collection Wizard",
@@ -3220,15 +3444,15 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 132
+          "line": 145
         },
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 221
+          "line": 262
         },
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 465
+          "line": 519
         }
       ],
       "screen": "The Collection Wizard",
@@ -3241,7 +3465,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 249
+          "line": 252
         }
       ],
       "screen": "The Collection Wizard",
@@ -3254,7 +3478,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 63
+          "line": 72
         }
       ],
       "screen": "The Collection Wizard",
@@ -3267,7 +3491,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 63
+          "line": 72
         }
       ],
       "screen": "The Collection Wizard",
@@ -3280,7 +3504,11 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 127
+          "line": 128
+        },
+        {
+          "file": "app/src/features/presentation/ExampleStoryPage.tsx",
+          "line": 72
         }
       ],
       "screen": "The Collection Wizard",
@@ -3293,7 +3521,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 1091
+          "line": 1262
         }
       ],
       "screen": "The Collection Wizard",
@@ -3332,7 +3560,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 168
+          "line": 171
         }
       ],
       "screen": "The Collection Wizard",
@@ -3343,6 +3571,18 @@
     {
       "text": "Cancel",
       "usedIn": [
+        {
+          "file": "app/src/features/collection/GoogleDriveConnect.tsx",
+          "line": 117
+        },
+        {
+          "file": "app/src/features/collection/GoogleDriveConnect.tsx",
+          "line": 202
+        },
+        {
+          "file": "app/src/features/collection/MaterialsStep.tsx",
+          "line": 1239
+        },
         {
           "file": "app/src/features/collection/ResetStory.tsx",
           "line": 114
@@ -3378,7 +3618,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 183
+          "line": 186
         }
       ],
       "screen": "The Collection Wizard",
@@ -3391,7 +3631,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 522
+          "line": 576
         }
       ],
       "screen": "The Collection Wizard",
@@ -3404,7 +3644,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 20
+          "line": 21
         }
       ],
       "screen": "The Collection Wizard",
@@ -3417,7 +3657,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 345
+          "line": 354
         }
       ],
       "screen": "The Collection Wizard",
@@ -3456,7 +3696,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 422
+          "line": 433
         }
       ],
       "screen": "The Collection Wizard",
@@ -3490,7 +3730,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 205
+          "line": 214
         }
       ],
       "screen": "The Collection Wizard",
@@ -3516,7 +3756,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 392
+          "line": 403
         }
       ],
       "screen": "The Collection Wizard",
@@ -3529,7 +3769,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 213
+          "line": 222
         }
       ],
       "screen": "The Collection Wizard",
@@ -3538,11 +3778,37 @@
       }
     },
     {
+      "text": "Connect Google Drive",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/GoogleDriveConnect.tsx",
+          "line": 114
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "חיבור ל-Google Drive"
+      }
+    },
+    {
+      "text": "Connecting...",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/GoogleDriveConnect.tsx",
+          "line": 114
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "מתחבר..."
+      }
+    },
+    {
       "text": "Continue to the family tree",
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 924
+          "line": 1000
         }
       ],
       "screen": "The Collection Wizard",
@@ -3555,7 +3821,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 238
+          "line": 247
         }
       ],
       "screen": "The Collection Wizard",
@@ -3568,7 +3834,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 361
+          "line": 372
         }
       ],
       "screen": "The Collection Wizard",
@@ -3581,7 +3847,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialDetail.tsx",
-          "line": 1814
+          "line": 1822
         }
       ],
       "screen": "The Collection Wizard",
@@ -3594,7 +3860,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 553
+          "line": 607
         }
       ],
       "screen": "The Collection Wizard",
@@ -3607,7 +3873,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 130
+          "line": 138
         }
       ],
       "screen": "The Collection Wizard",
@@ -3620,11 +3886,11 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 262
+          "line": 303
         },
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 262
+          "line": 303
         }
       ],
       "screen": "The Collection Wizard",
@@ -3650,11 +3916,11 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 276
+          "line": 317
         },
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 277
+          "line": 318
         }
       ],
       "screen": "The Collection Wizard",
@@ -3663,24 +3929,11 @@
       }
     },
     {
-      "text": "Couldn't reconnect to Google Drive.",
-      "usedIn": [
-        {
-          "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 184
-        }
-      ],
-      "screen": "The Collection Wizard",
-      "translations": {
-        "he": "ההתחברות מחדש ל-Google Drive נכשלה."
-      }
-    },
-    {
       "text": "Couldn't reconnect. Try again.",
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 162
+          "line": 170
         }
       ],
       "screen": "The Collection Wizard",
@@ -3693,7 +3946,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 151
+          "line": 164
         }
       ],
       "screen": "The Collection Wizard",
@@ -3706,7 +3959,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 152
+          "line": 165
         }
       ],
       "screen": "The Collection Wizard",
@@ -3732,11 +3985,11 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 169
+          "line": 182
         },
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 250
+          "line": 291
         }
       ],
       "screen": "The Collection Wizard",
@@ -3749,7 +4002,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 169
+          "line": 182
         }
       ],
       "screen": "The Collection Wizard",
@@ -3762,7 +4015,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 250
+          "line": 291
         }
       ],
       "screen": "The Collection Wizard",
@@ -3788,7 +4041,11 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 473
+          "line": 204
+        },
+        {
+          "file": "app/src/features/collection/MaterialsStep.tsx",
+          "line": 527
         }
       ],
       "screen": "The Collection Wizard",
@@ -3801,7 +4058,11 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 474
+          "line": 205
+        },
+        {
+          "file": "app/src/features/collection/MaterialsStep.tsx",
+          "line": 528
         }
       ],
       "screen": "The Collection Wizard",
@@ -3814,11 +4075,11 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 235
+          "line": 276
         },
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 235
+          "line": 276
         }
       ],
       "screen": "The Collection Wizard",
@@ -3831,12 +4092,25 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 1094
+          "line": 1265
         }
       ],
       "screen": "The Collection Wizard",
       "translations": {
         "he": "מסמך"
+      }
+    },
+    {
+      "text": "Drafted from {source}.",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/summaryArticle.ts",
+          "line": 77
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "נוסח מתוך {source}."
       }
     },
     {
@@ -3863,6 +4137,19 @@
       "screen": "The Collection Wizard",
       "translations": {
         "he": "נוסח מתוך החומר הזה — בדקו כל דבר שמסומן:"
+      }
+    },
+    {
+      "text": "Empty folder",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/GoogleDriveConnect.tsx",
+          "line": 166
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "התיקייה ריקה"
       }
     },
     {
@@ -3896,7 +4183,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 221
+          "line": 224
         }
       ],
       "screen": "The Collection Wizard",
@@ -3922,7 +4209,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 110
+          "line": 111
         }
       ],
       "screen": "The Collection Wizard",
@@ -3935,7 +4222,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 163
+          "line": 166
         }
       ],
       "screen": "The Collection Wizard",
@@ -3961,7 +4248,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialDetail.tsx",
-          "line": 1668
+          "line": 1676
         }
       ],
       "screen": "The Collection Wizard",
@@ -3970,11 +4257,28 @@
       }
     },
     {
+      "text": "Family",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/summaryArticle.ts",
+          "line": 31
+        },
+        {
+          "file": "app/src/features/products/storyDeck.ts",
+          "line": 226
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "משפחה"
+      }
+    },
+    {
       "text": "Family tree",
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 176
+          "line": 179
         },
         {
           "file": "app/src/features/familytree/FamilyTreePage.tsx",
@@ -3991,7 +4295,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 768
+          "line": 822
         }
       ],
       "screen": "The Collection Wizard",
@@ -4004,12 +4308,25 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 419
+          "line": 430
         }
       ],
       "screen": "The Collection Wizard",
       "translations": {
         "he": "שכחו את התיקיות שנשמרו"
+      }
+    },
+    {
+      "text": "Gathered with Zikaron BaSalon Story Studio. Not yet reviewed or published.",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/summaryArticle.ts",
+          "line": 27
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "נאסף באמצעות סטודיו הסיפור של זיכרון בסלון. טרם נבדק או פורסם."
       }
     },
     {
@@ -4030,7 +4347,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 363
+          "line": 374
         }
       ],
       "screen": "The Collection Wizard",
@@ -4039,24 +4356,11 @@
       }
     },
     {
-      "text": "If your browser doesn't support folder picking",
-      "usedIn": [
-        {
-          "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 347
-        }
-      ],
-      "screen": "The Collection Wizard",
-      "translations": {
-        "he": "אם הדפדפן שלכם לא תומך בבחירת תיקייה"
-      }
-    },
-    {
       "text": "Images",
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 232
+          "line": 235
         }
       ],
       "screen": "The Collection Wizard",
@@ -4069,7 +4373,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 60
+          "line": 61
         }
       ],
       "screen": "The Collection Wizard",
@@ -4108,7 +4412,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 821
+          "line": 885
         }
       ],
       "screen": "The Collection Wizard",
@@ -4121,12 +4425,42 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 109
+          "line": 110
+        },
+        {
+          "file": "app/src/features/presentation/ExampleStoryPage.tsx",
+          "line": 58
         }
       ],
       "screen": "The Collection Wizard",
       "translations": {
         "he": "חוברת מזכרת"
+      }
+    },
+    {
+      "text": "Link",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/MaterialsStep.tsx",
+          "line": 1260
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "קישור"
+      }
+    },
+    {
+      "text": "Link address",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/MaterialsStep.tsx",
+          "line": 1228
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "כתובת הקישור"
       }
     },
     {
@@ -4147,7 +4481,11 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 167
+          "line": 170
+        },
+        {
+          "file": "app/src/features/presentation/ExampleStoryPage.tsx",
+          "line": 98
         }
       ],
       "screen": "The Collection Wizard",
@@ -4160,7 +4498,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 210
+          "line": 213
         }
       ],
       "screen": "The Collection Wizard",
@@ -4182,11 +4520,28 @@
       }
     },
     {
+      "text": "My Drive",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/GoogleDriveConnect.tsx",
+          "line": 24
+        },
+        {
+          "file": "app/src/features/collection/GoogleDriveConnect.tsx",
+          "line": 35
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "ה-Drive שלי"
+      }
+    },
+    {
       "text": "No materials match \"{q}\".",
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 692
+          "line": 746
         }
       ],
       "screen": "The Collection Wizard",
@@ -4199,7 +4554,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 904
+          "line": 980
         }
       ],
       "screen": "The Collection Wizard",
@@ -4234,11 +4589,50 @@
       }
     },
     {
+      "text": "Open link",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/LinkPreview.tsx",
+          "line": 53
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "פתיחת הקישור"
+      }
+    },
+    {
+      "text": "Open on YouTube",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/LinkPreview.tsx",
+          "line": 31
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "פתיחה ביוטיוב"
+      }
+    },
+    {
+      "text": "Paste a link to a YouTube video or any web page — for example a recorded testimony.",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/MaterialsStep.tsx",
+          "line": 1219
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "הדביקו קישור לסרטון ביוטיוב או לכל דף אינטרנט, למשל עדות מוקלטת."
+      }
+    },
+    {
       "text": "Photo",
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 1090
+          "line": 1261
         }
       ],
       "screen": "The Collection Wizard",
@@ -4264,7 +4658,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 322
+          "line": 331
         }
       ],
       "screen": "The Collection Wizard",
@@ -4273,11 +4667,37 @@
       }
     },
     {
+      "text": "Pick individual photos, documents or recordings",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/ConnectStep.tsx",
+          "line": 356
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "בחרו תמונות, מסמכים או הקלטות בודדים"
+      }
+    },
+    {
+      "text": "Places",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/summaryArticle.ts",
+          "line": 49
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "מקומות"
+      }
+    },
+    {
       "text": "Places associated with this story.",
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 210
+          "line": 213
         }
       ],
       "screen": "The Collection Wizard",
@@ -4290,7 +4710,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 854
+          "line": 930
         }
       ],
       "screen": "The Collection Wizard",
@@ -4303,7 +4723,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 879
+          "line": 955
         }
       ],
       "screen": "The Collection Wizard",
@@ -4329,7 +4749,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 884
+          "line": 960
         }
       ],
       "screen": "The Collection Wizard",
@@ -4355,7 +4775,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialDetail.tsx",
-          "line": 1668
+          "line": 1676
         }
       ],
       "screen": "The Collection Wizard",
@@ -4364,11 +4784,24 @@
       }
     },
     {
+      "text": "Read-only access to a folder you choose. Nothing is copied unless you import it later.",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/GoogleDriveConnect.tsx",
+          "line": 106
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "גישה לקריאה בלבד לתיקייה שתבחרו. שום דבר לא מועתק אלא אם תייבאו אותו בהמשך."
+      }
+    },
+    {
       "text": "Reading…",
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 42
+          "line": 43
         }
       ],
       "screen": "The Collection Wizard",
@@ -4394,7 +4827,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 793
+          "line": 847
         }
       ],
       "screen": "The Collection Wizard",
@@ -4446,7 +4879,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 372
+          "line": 383
         }
       ],
       "screen": "The Collection Wizard",
@@ -4459,7 +4892,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 51
+          "line": 52
         }
       ],
       "screen": "The Collection Wizard",
@@ -4472,7 +4905,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 51
+          "line": 52
         }
       ],
       "screen": "The Collection Wizard",
@@ -4485,11 +4918,11 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 251
+          "line": 260
         },
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 260
+          "line": 269
         }
       ],
       "screen": "The Collection Wizard",
@@ -4519,7 +4952,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 519
+          "line": 573
         }
       ],
       "screen": "The Collection Wizard",
@@ -4532,7 +4965,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 508
+          "line": 562
         }
       ],
       "screen": "The Collection Wizard",
@@ -4545,7 +4978,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 773
+          "line": 827
         }
       ],
       "screen": "The Collection Wizard",
@@ -4558,7 +4991,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 777
+          "line": 831
         }
       ],
       "screen": "The Collection Wizard",
@@ -4597,7 +5030,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 197
+          "line": 235
         },
         {
           "file": "app/src/features/collection/StorySectionPage.tsx",
@@ -4622,7 +5055,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 581
+          "line": 635
         }
       ],
       "screen": "The Collection Wizard",
@@ -4648,7 +5081,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 609
+          "line": 663
         }
       ],
       "screen": "The Collection Wizard",
@@ -4661,7 +5094,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 598
+          "line": 652
         }
       ],
       "screen": "The Collection Wizard",
@@ -4674,7 +5107,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 598
+          "line": 652
         }
       ],
       "screen": "The Collection Wizard",
@@ -4687,7 +5120,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 921
+          "line": 997
         }
       ],
       "screen": "The Collection Wizard",
@@ -4700,7 +5133,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 158
+          "line": 161
         }
       ],
       "screen": "The Collection Wizard",
@@ -4726,12 +5159,25 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 597
+          "line": 651
         }
       ],
       "screen": "The Collection Wizard",
       "translations": {
         "he": "הקישו על פנים כדי לראות רק את החומרים שבהם הם מופיעים"
+      }
+    },
+    {
+      "text": "That doesn't look like a web link. It should start with http:// or https://, or be a website address.",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/MaterialsStep.tsx",
+          "line": 1234
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "זה לא נראה כמו קישור לאתר. הוא צריך להתחיל ב-http:// או ב-https://, או להיות כתובת של אתר."
       }
     },
     {
@@ -4752,7 +5198,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 386
+          "line": 397
         }
       ],
       "screen": "The Collection Wizard",
@@ -4761,16 +5207,16 @@
       }
     },
     {
-      "text": "The same story as text, for an email or a newsletter.",
+      "text": "The same story as a web page that opens in any browser — copy it into an email or a newsletter.",
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 128
+          "line": 129
         }
       ],
       "screen": "The Collection Wizard",
       "translations": {
-        "he": "אותו סיפור כטקסט, למייל או לניוזלטר."
+        "he": "אותו סיפור כדף אינטרנט שנפתח בכל דפדפן — אפשר להעתיק אותו למייל או לניוזלטר."
       }
     },
     {
@@ -4778,7 +5224,11 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 249
+          "line": 252
+        },
+        {
+          "file": "app/src/features/collection/summaryArticle.ts",
+          "line": 64
         }
       ],
       "screen": "The Collection Wizard",
@@ -4804,11 +5254,11 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 153
+          "line": 161
         },
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 241
+          "line": 250
         }
       ],
       "screen": "The Collection Wizard",
@@ -4817,11 +5267,24 @@
       }
     },
     {
+      "text": "This link can't be shown.",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/LinkPreview.tsx",
+          "line": 14
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "לא ניתן להציג את הקישור הזה."
+      }
+    },
+    {
       "text": "This story",
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 77
+          "line": 78
         },
         {
           "file": "app/src/features/familytree/FamilyTreePage.tsx",
@@ -4842,7 +5305,11 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 221
+          "line": 224
+        },
+        {
+          "file": "app/src/features/collection/summaryArticle.ts",
+          "line": 56
         }
       ],
       "screen": "The Collection Wizard",
@@ -4868,7 +5335,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 681
+          "line": 735
         },
         {
           "file": "app/src/features/profile/ProfilePage.tsx",
@@ -4885,7 +5352,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 624
+          "line": 678
         }
       ],
       "screen": "The Collection Wizard",
@@ -4894,11 +5361,50 @@
       }
     },
     {
+      "text": "Untitled event",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/summaryArticle.ts",
+          "line": 58
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "אירוע ללא כותרת"
+      }
+    },
+    {
+      "text": "Untitled moment",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/summaryDeck.ts",
+          "line": 60
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "רגע ללא כותרת"
+      }
+    },
+    {
+      "text": "Use this whole folder",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/GoogleDriveConnect.tsx",
+          "line": 199
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "שימוש בכל התיקייה"
+      }
+    },
+    {
       "text": "Video",
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialsStep.tsx",
-          "line": 1092
+          "line": 1263
         }
       ],
       "screen": "The Collection Wizard",
@@ -4950,7 +5456,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialDetail.tsx",
-          "line": 414
+          "line": 416
         }
       ],
       "screen": "The Collection Wizard",
@@ -4976,7 +5482,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 210
+          "line": 219
         }
       ],
       "screen": "The Collection Wizard",
@@ -4989,7 +5495,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/ConnectStep.tsx",
-          "line": 241
+          "line": 250
         }
       ],
       "screen": "The Collection Wizard",
@@ -5002,7 +5508,7 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/MaterialDetail.tsx",
-          "line": 421
+          "line": 423
         }
       ],
       "screen": "The Collection Wizard",
@@ -5016,6 +5522,10 @@
         {
           "file": "app/src/features/collection/StorySectionPage.tsx",
           "line": 331
+        },
+        {
+          "file": "app/src/features/collection/summaryDeck.ts",
+          "line": 64
         }
       ],
       "screen": "The Collection Wizard",
@@ -5028,12 +5538,25 @@
       "usedIn": [
         {
           "file": "app/src/features/collection/SummaryPage.tsx",
-          "line": 306
+          "line": 309
         }
       ],
       "screen": "The Collection Wizard",
       "translations": {
         "he": "עם"
+      }
+    },
+    {
+      "text": "with {names}",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/summaryArticle.ts",
+          "line": 99
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "עם {names}"
       }
     },
     {
@@ -5060,6 +5583,19 @@
       "screen": "The Collection Wizard",
       "translations": {
         "he": "אתמול"
+      }
+    },
+    {
+      "text": "YouTube video player",
+      "usedIn": [
+        {
+          "file": "app/src/features/collection/LinkPreview.tsx",
+          "line": 23
+        }
+      ],
+      "screen": "The Collection Wizard",
+      "translations": {
+        "he": "נגן סרטון יוטיוב"
       }
     },
     {
@@ -5665,15 +6201,67 @@
       }
     },
     {
+      "text": "{unanswered} of {total} questions go unanswered here — names, dates, and why this story matters to the family telling it. Those are the parts only they can fill in.",
+      "usedIn": [
+        {
+          "file": "app/src/features/presentation/exampleDeck.ts",
+          "line": 46
+        }
+      ],
+      "screen": "The Presentation Wizard",
+      "translations": {
+        "he": "{unanswered} מתוך {total} שאלות נותרו כאן ללא מענה — שמות, תאריכים, ומדוע הסיפור הזה חשוב למשפחה שמספרת אותו. את החלקים האלה רק היא יכולה להשלים."
+      }
+    },
+    {
+      "text": "A PowerPoint running order, to see how an evening would be built.",
+      "usedIn": [
+        {
+          "file": "app/src/features/presentation/ExampleStoryPage.tsx",
+          "line": 66
+        }
+      ],
+      "screen": "The Presentation Wizard",
+      "translations": {
+        "he": "סדר מצגת ב-PowerPoint, כדי לראות איך נבנה ערב."
+      }
+    },
+    {
+      "text": "A worked example from Zikaron BaSalon's testimony archive",
+      "usedIn": [
+        {
+          "file": "app/src/features/presentation/exampleDeck.ts",
+          "line": 57
+        }
+      ],
+      "screen": "The Presentation Wizard",
+      "translations": {
+        "he": "דוגמה מלאה מארכיון העדויות של זיכרון בסלון"
+      }
+    },
+    {
+      "text": "A worked example from Zikaron BaSalon's testimony archive — the Collection Wizard's own questions, answered from a real recording.",
+      "usedIn": [
+        {
+          "file": "app/src/features/presentation/exampleArticle.ts",
+          "line": 22
+        }
+      ],
+      "screen": "The Presentation Wizard",
+      "translations": {
+        "he": "דוגמה מלאה מארכיון העדויות של זיכרון בסלון — השאלות של אשף האיסוף עצמו, כשהתשובות נלקחו מהקלטה אמיתית."
+      }
+    },
+    {
       "text": "All example stories",
       "usedIn": [
         {
           "file": "app/src/features/presentation/ExampleStoryPage.tsx",
-          "line": 42
+          "line": 47
         },
         {
           "file": "app/src/features/presentation/ExampleStoryPage.tsx",
-          "line": 81
+          "line": 87
         }
       ],
       "screen": "The Presentation Wizard",
@@ -5722,6 +6310,32 @@
       "screen": "The Presentation Wizard",
       "translations": {
         "he": "איך זה הופך לסיפור"
+      }
+    },
+    {
+      "text": "Moments",
+      "usedIn": [
+        {
+          "file": "app/src/features/presentation/exampleArticle.ts",
+          "line": 39
+        }
+      ],
+      "screen": "The Presentation Wizard",
+      "translations": {
+        "he": "רגעים"
+      }
+    },
+    {
+      "text": "Not addressed in this recording.",
+      "usedIn": [
+        {
+          "file": "app/src/features/presentation/exampleArticle.ts",
+          "line": 34
+        }
+      ],
+      "screen": "The Presentation Wizard",
+      "translations": {
+        "he": "לא נדון בהקלטה הזו."
       }
     },
     {
@@ -5777,16 +6391,72 @@
       }
     },
     {
+      "text": "Source:",
+      "usedIn": [
+        {
+          "file": "app/src/features/presentation/exampleArticle.ts",
+          "line": 26
+        },
+        {
+          "file": "app/src/features/presentation/exampleDeck.ts",
+          "line": 51
+        }
+      ],
+      "screen": "The Presentation Wizard",
+      "translations": {
+        "he": "מקור:"
+      }
+    },
+    {
       "text": "Testimony not found",
       "usedIn": [
         {
           "file": "app/src/features/presentation/ExampleStoryPage.tsx",
-          "line": 40
+          "line": 45
         }
       ],
       "screen": "The Presentation Wizard",
       "translations": {
         "he": "העדות לא נמצאה"
+      }
+    },
+    {
+      "text": "The questions and answers as a web page that opens in any browser, with a link back to the recording.",
+      "usedIn": [
+        {
+          "file": "app/src/features/presentation/ExampleStoryPage.tsx",
+          "line": 73
+        }
+      ],
+      "screen": "The Presentation Wizard",
+      "translations": {
+        "he": "השאלות והתשובות כדף אינטרנט שנפתח בכל דפדפן, עם קישור חזרה להקלטה."
+      }
+    },
+    {
+      "text": "The same products a family gets from their own story, so a host can see what they'd end up with.",
+      "usedIn": [
+        {
+          "file": "app/src/features/presentation/ExampleStoryPage.tsx",
+          "line": 99
+        }
+      ],
+      "screen": "The Presentation Wizard",
+      "translations": {
+        "he": "אותם מוצרים שמשפחה מקבלת מהסיפור שלה, כדי שמארח יוכל לראות מה יצא לו בסוף."
+      }
+    },
+    {
+      "text": "This worked example as a printable PDF.",
+      "usedIn": [
+        {
+          "file": "app/src/features/presentation/ExampleStoryPage.tsx",
+          "line": 59
+        }
+      ],
+      "screen": "The Presentation Wizard",
+      "translations": {
+        "he": "הדוגמה המלאה הזו כקובץ PDF להדפסה."
       }
     },
     {
@@ -5814,6 +6484,58 @@
       "translations": {
         "he": "צפייה בעדות"
       }
+    },
+    {
+      "text": "What a recording can't say",
+      "usedIn": [
+        {
+          "file": "app/src/features/presentation/exampleDeck.ts",
+          "line": 41
+        }
+      ],
+      "screen": "The Presentation Wizard",
+      "translations": {
+        "he": "מה שהקלטה לא יכולה לומר"
+      }
+    },
+    {
+      "text": "b. {year}",
+      "usedIn": [
+        {
+          "file": "app/src/features/products/localize.ts",
+          "line": 20
+        }
+      ],
+      "screen": "Things you can make",
+      "translations": {
+        "he": "נ׳ {year}"
+      }
+    },
+    {
+      "text": "Couldn't make the {thing}. Try again?",
+      "usedIn": [
+        {
+          "file": "app/src/features/products/ProductsCard.tsx",
+          "line": 37
+        }
+      ],
+      "screen": "Things you can make",
+      "translations": {
+        "he": "לא הצלחנו ליצור את ה{thing}. לנסות שוב?"
+      }
+    },
+    {
+      "text": "d. {year}",
+      "usedIn": [
+        {
+          "file": "app/src/features/products/localize.ts",
+          "line": 20
+        }
+      ],
+      "screen": "Things you can make",
+      "translations": {
+        "he": "נפ׳ {year}"
+      }
     }
   ],
   "computedKeys": [
@@ -5824,27 +6546,27 @@
     },
     {
       "file": "app/src/features/collection/ConnectStep.tsx",
-      "line": 48,
+      "line": 49,
       "expression": "text"
     },
     {
       "file": "app/src/features/collection/ConnectStep.tsx",
-      "line": 292,
+      "line": 301,
       "expression": "provider.displayName"
     },
     {
       "file": "app/src/features/collection/ConnectStep.tsx",
-      "line": 293,
+      "line": 302,
       "expression": "hint"
     },
     {
       "file": "app/src/features/collection/MaterialsStep.tsx",
-      "line": 775,
+      "line": 829,
       "expression": "entry.origin"
     },
     {
       "file": "app/src/features/collection/MaterialsStep.tsx",
-      "line": 1065,
+      "line": 1145,
       "expression": "kind.label"
     },
     {
@@ -5889,18 +6611,58 @@
     },
     {
       "file": "app/src/features/collection/SummaryPage.tsx",
-      "line": 81,
+      "line": 82,
       "expression": "s.title"
     },
     {
       "file": "app/src/features/collection/SummaryPage.tsx",
-      "line": 253,
+      "line": 256,
       "expression": "f.label"
     },
     {
       "file": "app/src/features/collection/SummaryPage.tsx",
-      "line": 258,
+      "line": 261,
       "expression": "s.title"
+    },
+    {
+      "file": "app/src/features/collection/summaryArticle.ts",
+      "line": 53,
+      "expression": "s.title"
+    },
+    {
+      "file": "app/src/features/collection/summaryArticle.ts",
+      "line": 71,
+      "expression": "section.title"
+    },
+    {
+      "file": "app/src/features/collection/summaryArticle.ts",
+      "line": 73,
+      "expression": "answer.label"
+    },
+    {
+      "file": "app/src/features/collection/summaryArticle.ts",
+      "line": 77,
+      "expression": "source"
+    },
+    {
+      "file": "app/src/features/collection/summaryDeck.ts",
+      "line": 46,
+      "expression": "field.label"
+    },
+    {
+      "file": "app/src/features/collection/summaryDeck.ts",
+      "line": 51,
+      "expression": "section.title"
+    },
+    {
+      "file": "app/src/features/collection/summaryDeck.ts",
+      "line": 81,
+      "expression": "field.label"
+    },
+    {
+      "file": "app/src/features/collection/summaryDeck.ts",
+      "line": 85,
+      "expression": "closing.title"
     },
     {
       "file": "app/src/features/familytree/ConnectDialog.tsx",
@@ -5928,6 +6690,36 @@
       "expression": "text"
     },
     {
+      "file": "app/src/features/presentation/exampleArticle.ts",
+      "line": 30,
+      "expression": "section.title"
+    },
+    {
+      "file": "app/src/features/presentation/exampleArticle.ts",
+      "line": 32,
+      "expression": "answer.label"
+    },
+    {
+      "file": "app/src/features/presentation/exampleDeck.ts",
+      "line": 24,
+      "expression": "section.title"
+    },
+    {
+      "file": "app/src/features/presentation/exampleDeck.ts",
+      "line": 25,
+      "expression": "a.label"
+    },
+    {
+      "file": "app/src/features/presentation/exampleDeck.ts",
+      "line": 26,
+      "expression": "a.label"
+    },
+    {
+      "file": "app/src/features/products/localize.ts",
+      "line": 9,
+      "expression": "template"
+    },
+    {
       "file": "app/src/features/profile/ProfilePage.tsx",
       "line": 139,
       "expression": "r.label"
@@ -5946,6 +6738,11 @@
       "file": "app/src/features/report/IssueReporter.tsx",
       "line": 321,
       "expression": "KIND_LABELS[r.kind] ?? r.kind"
+    },
+    {
+      "file": "app/src/features/testimony/ExampleStoryPanel.tsx",
+      "line": 75,
+      "expression": "section.title"
     },
     {
       "file": "app/src/features/testimony/ExampleStoryPanel.tsx",
@@ -6103,7 +6900,10 @@
       "Answer these for your own story →",
       "Ask about this",
       "Continue to the guided interview →",
-      "Notes & context"
+      "Couldn't reconnect to Google Drive.",
+      "If your browser doesn't support folder picking",
+      "Notes & context",
+      "The same story as text, for an email or a newsletter."
     ]
   },
   "untranslated": [
@@ -6277,13 +7077,13 @@
     },
     {
       "file": "app/src/features/collection/ConnectStep.tsx",
-      "line": 94,
+      "line": 96,
       "text": "Google Drive",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/ConnectStep.tsx",
-      "line": 314,
+      "line": 323,
       "text": "Google Drive",
       "kind": "markup"
     },
@@ -6319,49 +7119,31 @@
     },
     {
       "file": "app/src/features/collection/GoogleDriveConnect.tsx",
-      "line": 84,
+      "line": 104,
       "text": "Google Drive",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/GoogleDriveConnect.tsx",
-      "line": 85,
-      "text": "Read-only access to a folder you choose. Nothing is copied unless you import it later.",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/collection/GoogleDriveConnect.tsx",
-      "line": 96,
-      "text": "Cancel",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/collection/GoogleDriveConnect.tsx",
-      "line": 146,
-      "text": "Empty folder",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/collection/GoogleDriveConnect.tsx",
-      "line": 177,
-      "text": "Use this folder",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/collection/GoogleDriveConnect.tsx",
-      "line": 180,
-      "text": "Cancel",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/collection/GoogleDriveConnect.tsx",
-      "line": 125,
+      "line": 145,
       "text": "crumb.name",
       "kind": "label"
     },
     {
       "file": "app/src/features/collection/GoogleDriveConnect.tsx",
-      "line": 170,
+      "line": 177,
+      "text": "item.name",
+      "kind": "label"
+    },
+    {
+      "file": "app/src/features/collection/GoogleDriveConnect.tsx",
+      "line": 185,
+      "text": "item.name",
+      "kind": "label"
+    },
+    {
+      "file": "app/src/features/collection/GoogleDriveConnect.tsx",
+      "line": 188,
       "text": "item.name",
       "kind": "label"
     },
@@ -6397,325 +7179,325 @@
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 67,
-      "text": "Promise",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/collection/MaterialDetail.tsx",
       "line": 69,
       "text": "Promise",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 199,
+      "line": 71,
+      "text": "Promise",
+      "kind": "markup"
+    },
+    {
+      "file": "app/src/features/collection/MaterialDetail.tsx",
+      "line": 201,
       "text": "Remove",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 200,
+      "line": 202,
       "text": "from this story? Its tags and notes are discarded. The file\n                  itself stays where it is — nothing is deleted from your device.",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 213,
+      "line": 215,
       "text": "Keep it",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 231,
+      "line": 233,
       "text": "Remove from story",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 295,
+      "line": 297,
       "text": "Connections to other resources",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 344,
+      "line": 346,
       "text": "Linking to:",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 365,
+      "line": 367,
       "text": "Add",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 566,
+      "line": 574,
       "text": "Open",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 628,
+      "line": 636,
       "text": "AI actions",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 629,
-      "text": "Uses AI to help review this material. Only run this on test/sample materials for now.",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 634,
-      "text": "Summarize",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
       "line": 637,
-      "text": "Build timeline",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 640,
-      "text": "Create a story",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 773,
-      "text": "AI actions",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 774,
-      "text": "Detects faces in this photo, entirely on your device. Only run this on test/sample materials for now.",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 777,
-      "text": "Extract faces",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 895,
-      "text": "% alike",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 1025,
-      "text": "AI actions",
-      "kind": "markup"
-    },
-    {
-      "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 1026,
       "text": "Uses AI to help review this material. Only run this on test/sample materials for now.",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 1041,
+      "line": 642,
+      "text": "Summarize",
+      "kind": "markup"
+    },
+    {
+      "file": "app/src/features/collection/MaterialDetail.tsx",
+      "line": 645,
+      "text": "Build timeline",
+      "kind": "markup"
+    },
+    {
+      "file": "app/src/features/collection/MaterialDetail.tsx",
+      "line": 648,
+      "text": "Create a story",
+      "kind": "markup"
+    },
+    {
+      "file": "app/src/features/collection/MaterialDetail.tsx",
+      "line": 781,
+      "text": "AI actions",
+      "kind": "markup"
+    },
+    {
+      "file": "app/src/features/collection/MaterialDetail.tsx",
+      "line": 782,
+      "text": "Detects faces in this photo, entirely on your device. Only run this on test/sample materials for now.",
+      "kind": "markup"
+    },
+    {
+      "file": "app/src/features/collection/MaterialDetail.tsx",
+      "line": 785,
+      "text": "Extract faces",
+      "kind": "markup"
+    },
+    {
+      "file": "app/src/features/collection/MaterialDetail.tsx",
+      "line": 903,
+      "text": "% alike",
+      "kind": "markup"
+    },
+    {
+      "file": "app/src/features/collection/MaterialDetail.tsx",
+      "line": 1033,
+      "text": "AI actions",
+      "kind": "markup"
+    },
+    {
+      "file": "app/src/features/collection/MaterialDetail.tsx",
+      "line": 1034,
+      "text": "Uses AI to help review this material. Only run this on test/sample materials for now.",
+      "kind": "markup"
+    },
+    {
+      "file": "app/src/features/collection/MaterialDetail.tsx",
+      "line": 1049,
       "text": "This recording runs . Transcription is capped at\n           minutes to keep costs predictable — trim it or split it into\n          parts. Everything else on this material still works.",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 1053,
+      "line": 1061,
       "text": "Voice to text",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 1061,
+      "line": 1069,
       "text": "Summarize",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 1070,
+      "line": 1078,
       "text": "Find chapters",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 1103,
+      "line": 1111,
       "text": "Open testimony navigator",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 1228,
+      "line": 1236,
       "text": "Auto-fill details",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 1236,
+      "line": 1244,
       "text": "Fill the story from this",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 1256,
+      "line": 1264,
       "text": "Open the guided interview →",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 1347,
+      "line": 1355,
       "text": "Document actions",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 1367,
+      "line": 1375,
       "text": "Only",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 1368,
+      "line": 1376,
       "text": "of  pages",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 1385,
+      "line": 1393,
       "text": "Summarize",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 1500,
+      "line": 1508,
       "text": "Where this file is",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 200,
+      "line": 202,
       "text": "file.name",
       "kind": "label"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 255,
+      "line": 257,
       "text": "file.name",
       "kind": "label"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 315,
+      "line": 317,
       "text": "c.label",
       "kind": "label"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 345,
+      "line": 347,
       "text": "target.name",
       "kind": "label"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 392,
+      "line": 394,
       "text": "f.name",
       "kind": "label"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 567,
+      "line": 575,
       "text": "file.name",
       "kind": "label"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 676,
+      "line": 684,
       "text": "entry.title",
       "kind": "label"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 824,
+      "line": 832,
       "text": "face.label",
       "kind": "label"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 893,
+      "line": 901,
       "text": "matchFile.name",
       "kind": "label"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 1081,
+      "line": 1089,
       "text": "file.name",
       "kind": "label"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 1099,
+      "line": 1107,
       "text": "segment.title",
       "kind": "label"
     },
     {
       "file": "app/src/features/collection/MaterialDetail.tsx",
-      "line": 1394,
+      "line": 1402,
       "text": "file.name",
       "kind": "label"
     },
     {
       "file": "app/src/features/collection/MaterialsStep.tsx",
-      "line": 547,
+      "line": 600,
       "text": "People",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialsStep.tsx",
-      "line": 918,
+      "line": 993,
       "text": "Add materials from Google Drive",
       "kind": "markup"
     },
     {
       "file": "app/src/features/collection/MaterialsStep.tsx",
-      "line": 442,
+      "line": 495,
       "text": "connection.label",
       "kind": "label"
     },
     {
       "file": "app/src/features/collection/MaterialsStep.tsx",
-      "line": 576,
+      "line": 629,
       "text": "person.label",
       "kind": "label"
     },
     {
       "file": "app/src/features/collection/MaterialsStep.tsx",
-      "line": 668,
+      "line": 721,
       "text": "entry.name",
       "kind": "label"
     },
     {
       "file": "app/src/features/collection/MaterialsStep.tsx",
-      "line": 708,
+      "line": 761,
       "text": "entry.name",
       "kind": "label"
     },
     {
       "file": "app/src/features/collection/MaterialsStep.tsx",
-      "line": 825,
+      "line": 900,
       "text": "entry.name",
       "kind": "label"
     },
     {
       "file": "app/src/features/collection/MaterialsStep.tsx",
-      "line": 1002,
+      "line": 1081,
       "text": "file.name",
       "kind": "label"
     },
@@ -6769,13 +7551,13 @@
     },
     {
       "file": "app/src/features/collection/SummaryPage.tsx",
-      "line": 256,
+      "line": 259,
       "text": "a.label",
       "kind": "label"
     },
     {
       "file": "app/src/features/collection/SummaryPage.tsx",
-      "line": 257,
+      "line": 260,
       "text": "a.label",
       "kind": "label"
     },
@@ -6925,31 +7707,31 @@
     },
     {
       "file": "app/src/features/presentation/ExampleStoryPage.tsx",
-      "line": 100,
+      "line": 106,
       "text": "No worked example for this testimony yet — run",
       "kind": "markup"
     },
     {
       "file": "app/src/features/presentation/ExampleStoryPage.tsx",
-      "line": 101,
+      "line": 107,
       "text": "scripts/build-example-stories.mjs",
       "kind": "markup"
     },
     {
       "file": "app/src/features/presentation/ExampleStoryPage.tsx",
-      "line": 101,
+      "line": 107,
       "text": "to add one.",
       "kind": "markup"
     },
     {
       "file": "app/src/features/presentation/ExampleStoryPage.tsx",
-      "line": 48,
+      "line": 54,
       "text": "story.title",
       "kind": "label"
     },
     {
       "file": "app/src/features/presentation/ExampleStoryPage.tsx",
-      "line": 78,
+      "line": 84,
       "text": "video.title",
       "kind": "label"
     },
@@ -7009,13 +7791,13 @@
     },
     {
       "file": "app/src/features/products/ProductsCard.tsx",
-      "line": 74,
+      "line": 76,
       "text": "product.label",
       "kind": "label"
     },
     {
       "file": "app/src/features/products/ProductsCard.tsx",
-      "line": 75,
+      "line": 77,
       "text": "product.hint",
       "kind": "label"
     },
@@ -7054,12 +7836,6 @@
       "line": 170,
       "text": "The wizard lets you attach moments to a story. Here each chapter has become one — this is what\n            the events list would look like for this testimony.",
       "kind": "markup"
-    },
-    {
-      "file": "app/src/features/testimony/ExampleStoryPanel.tsx",
-      "line": 64,
-      "text": "section.title",
-      "kind": "label"
     },
     {
       "file": "app/src/features/testimony/ExampleStoryPanel.tsx",

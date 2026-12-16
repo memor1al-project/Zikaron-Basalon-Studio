@@ -1,4 +1,4 @@
-import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
+import { deleteField, doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
 import { db } from "../../lib/firebase";
 import type { StorageProviderId } from "../../lib/storage/types";
 
@@ -11,6 +11,8 @@ export interface PersistedStory {
   storageProvider: StorageProviderId;
   storageLabel: string;
   driveFolderId?: string; // only set when storageProvider === "google-drive"
+  /** Set when the user ticked specific files rather than taking the whole folder. */
+  driveFileIds?: string[];
   fileCount?: number;
 }
 
@@ -24,10 +26,23 @@ export async function getCurrentStory(uid: string): Promise<PersistedStory | nul
   return snap.exists() ? (snap.data() as PersistedStory) : null;
 }
 
-export async function saveStorageConnection(uid: string, story: PersistedStory): Promise<void> {
+/**
+ * `resetDriveFileIds` clears a previously remembered file selection (the write merges, so
+ * simply omitting the field would leave the old one behind).
+ */
+export async function saveStorageConnection(
+  uid: string,
+  story: PersistedStory,
+  options: { resetDriveFileIds?: boolean } = {}
+): Promise<void> {
   await setDoc(
     doc(requireDb(), "stories", uid),
-    { ownerUid: uid, ...story, updatedAt: serverTimestamp() },
+    {
+      ownerUid: uid,
+      ...story,
+      ...(options.resetDriveFileIds && !story.driveFileIds ? { driveFileIds: deleteField() } : {}),
+      updatedAt: serverTimestamp(),
+    },
     { merge: true }
   );
 }

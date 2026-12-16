@@ -67,7 +67,7 @@ export function getExternalFileNames(): string[] {
   return Array.from(externalFiles);
 }
 
-function supportsFileSystemAccess(): boolean {
+export function supportsFileSystemAccess(): boolean {
   return "showDirectoryPicker" in window;
 }
 

@@ -180,7 +180,7 @@ export interface LocalMaterialRecord {
   name: string;
   meta: MaterialMeta;
   /** "folder" = inside the connected folder; "external" = added from another location. */
-  source: "folder" | "external";
+  source: "folder" | "external" | "link";
   /** Human-readable note about where it came from — browsers never reveal a real path. */
   origin: string;
   /** Small JPEG data URL, so the material still shows a preview with no file to read. */
@@ -208,7 +208,7 @@ async function listLocalMaterialsImpl(): Promise<LocalMaterialRecord[]> {
       records.push({
         key,
         name: typeof row.name === "string" && row.name ? row.name : key,
-        source: row.source === "external" ? "external" : "folder",
+        source: row.source === "external" ? "external" : row.source === "link" ? "link" : "folder",
         origin: typeof row.origin === "string" ? row.origin : "",
         thumbnail: typeof row.thumbnail === "string" && row.thumbnail ? row.thumbnail : null,
         meta: {
@@ -252,7 +252,7 @@ async function saveLocalMaterialMetaImpl(
   key: string,
   name: string,
   meta: MaterialMeta,
-  provenance: { source: "folder" | "external"; origin: string } = { source: "folder", origin: "" }
+  provenance: { source: "folder" | "external" | "link"; origin: string } = { source: "folder", origin: "" }
 ): Promise<void> {
   const db = await openDb();
   try {
@@ -604,7 +604,7 @@ export const saveLocalMaterialMeta = (
   key: string,
   name: string,
   meta: MaterialMeta,
-  provenance?: { source: "folder" | "external"; origin: string }
+  provenance?: { source: "folder" | "external" | "link"; origin: string }
 ): Promise<void> => serialize(() => saveLocalMaterialMetaImpl(key, name, meta, provenance));
 
 export const saveLocalThumbnail = (key: string, name: string, thumbnail: string): Promise<void> =>

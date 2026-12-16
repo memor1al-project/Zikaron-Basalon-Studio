@@ -7,8 +7,8 @@
  *    destination. The page being printed is already the layout, and the family tree is an
  *    SVG that survives as vector, so a PDF library would only be a second renderer to
  *    keep in step with the first.
- *  - **Article** assembles the same material as Markdown, for pasting into an email, a
- *    community newsletter, or anywhere that wants words rather than a page.
+ *  - **Article** assembles the same material as a standalone web page (.html) that opens in any
+ *    browser and pastes into an email, a newsletter or Word.
  *
  * Both work identically for a family's own story and for one of the worked examples, so
  * this lives apart from either wizard and takes the text it should write as a callback.
@@ -43,14 +43,29 @@ export function printAsBooklet(title: string) {
   window.print();
 }
 
-export function downloadText(filename: string, text: string) {
-  const blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+/**
+ * Saves text as a file the browser downloads.
+ *
+ * The anchor must be in the document while it's clicked (Firefox ignores detached ones),
+ * and the object URL can't be revoked straight away — Safari and Firefox read it
+ * asynchronously, so an immediate revoke can leave an empty or failed download.
+ */
+export function downloadText(filename: string, text: string, mime = "text/plain") {
+  const blob = new Blob([text], { type: `${mime};charset=utf-8` });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;
+  link.style.display = "none";
+  document.body.appendChild(link);
   link.click();
-  URL.revokeObjectURL(url);
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30_000);
+}
+
+/** The article as a self-contained web page — opens in any browser, and in Word. */
+export function downloadHtml(filename: string, html: string) {
+  downloadText(filename, html, "text/html");
 }
 
 /** Filesystem-safe stem from a person's name, for the downloaded file. */

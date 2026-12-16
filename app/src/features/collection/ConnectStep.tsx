@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { CollectionPageShell } from "./CollectionPageShell";
 import { useCollectionSession } from "./CollectionSessionContext";
@@ -10,9 +10,10 @@ import {
   localFsProvider,
   registerLocalFiles,
   restoreExternalFiles,
+  supportsFileSystemAccess,
   tryResumeLocalDirectory,
 } from "../../lib/storage/localFsProvider";
-import { listDriveFolder, requestDriveAccessToken } from "../../lib/storage/driveApi";
+import { driveErrorMessage, listDriveFolder, requestDriveAccessToken } from "../../lib/storage/driveApi";
 import type { ProviderFile, StorageProvider } from "../../lib/storage/types";
 import { useT } from "../../i18n";
 
@@ -80,6 +81,7 @@ export function ConnectStep() {
   const [connecting, setConnecting] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showDrive, setShowDrive] = useState(false);
+  const folderInputRef = useRef<HTMLInputElement>(null);
 
   const resumable = !connection && persistedStory && persistedStory !== "loading" ? persistedStory : null;
 
@@ -104,8 +106,8 @@ export function ConnectStep() {
         </div>
         <div style={{ maxWidth: 520 }}>
           <GoogleDriveConnect
-            onSelected={(conn, files, folderId) => {
-              connectAndPersist(conn, files, folderId);
+            onSelected={(conn, files, folderId, fileIds) => {
+              connectAndPersist(conn, files, folderId, fileIds);
               navigate("/collection/materials");
             }}
             onCancel={() => setShowDrive(false)}
@@ -116,6 +118,12 @@ export function ConnectStep() {
   }
 
   async function handleConnect(provider: StorageProvider) {
+    // Without the File System Access API the provider can't open a picker itself, so a
+    // folder <input> does it — otherwise this would "connect" to an empty selection.
+    if (provider.id === "local" && !supportsFileSystemAccess()) {
+      folderInputRef.current?.click();
+      return;
+    }
     setConnecting(provider.id);
     setError(null);
     try {
@@ -164,24 +172,25 @@ export function ConnectStep() {
     }
   }
 
-  async function handleResumeDrive(driveFolderId: string, label: string) {
+  async function handleResumeDrive(driveFolderId: string, label: string, driveFileIds?: string[]) {
     setConnecting("google-drive");
     setError(null);
     try {
       const token = await requestDriveAccessToken();
       const { items } = await listDriveFolder(token, driveFolderId);
+      const wanted = driveFileIds && driveFileIds.length > 0 ? new Set(driveFileIds) : null;
       const files: ProviderFile[] = items
-        .filter((item) => !item.isFolder)
+        .filter((item) => !item.isFolder && (!wanted || wanted.has(item.id)))
         .map((item) => ({
           ref: { providerId: "google-drive", id: item.id },
           name: item.name,
           mimeType: item.mimeType,
           sizeBytes: item.sizeBytes,
         }));
-      connectAndPersist({ providerId: "google-drive", label }, files, driveFolderId);
+      connectAndPersist({ providerId: "google-drive", label }, files, driveFolderId, wanted ? driveFileIds : undefined);
       navigate("/collection/materials");
     } catch (err) {
-      setError(err instanceof Error ? err.message : t("Couldn't reconnect to Google Drive."));
+      setError(driveErrorMessage(err, t));
     } finally {
       setConnecting(null);
     }
@@ -246,7 +255,7 @@ export function ConnectStep() {
               type="button"
               className="btn-primary"
               disabled={connecting !== null}
-              onClick={() => handleResumeDrive(resumable.driveFolderId!, resumable.storageLabel)}
+              onClick={() => handleResumeDrive(resumable.driveFolderId!, resumable.storageLabel, resumable.driveFileIds)}
             >
               {t("Resume")}
             </button>
@@ -344,12 +353,14 @@ export function ConnectStep() {
           <span>
             <div style={{ fontSize: 15, fontWeight: 600 }}>{t("Choose files directly")}</div>
             <div style={{ fontSize: 12.5, color: "var(--ink-soft)" }}>
-              {t("If your browser doesn't support folder picking")}
+              {t("Pick individual photos, documents or recordings")}
             </div>
           </span>
-          {/* @ts-expect-error — webkitdirectory isn't in the standard JSX input types */}
-          <input type="file" multiple webkitdirectory="" onChange={handleFallbackInput} style={{ display: "none" }} />
+          <input type="file" multiple onChange={handleFallbackInput} style={{ display: "none" }} />
         </label>
+        {/* Folder picker for browsers without the File System Access API ("This device" card). */}
+        {/* @ts-expect-error — webkitdirectory isn't in the standard JSX input types */}
+        <input ref={folderInputRef} type="file" multiple webkitdirectory="" data-testid="folder-input" onChange={handleFallbackInput} style={{ display: "none" }} />
       </div>
 
       {error && (

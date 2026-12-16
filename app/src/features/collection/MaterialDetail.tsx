@@ -41,6 +41,8 @@ import { displayNameForId, isExternalId } from "../../lib/storage/localFsProvide
 import type { ProviderFile, StorageConnection } from "../../lib/storage/types";
 import { getMeta } from "./metaStore";
 import { useT } from "../../i18n";
+import { isLinkFile } from "../../lib/storage/linkMaterials";
+import { LinkPreview } from "./LinkPreview";
 
 const TEXT_PREVIEW_LIMIT = 4000;
 const TEXT_AI_LIMIT = 50_000;
@@ -759,6 +761,12 @@ const DropdownRowStyle: React.CSSProperties = {
 };
 
 function PreviewArea({ file, fullText }: { file: ProviderFile; fullText: string | null }) {
+  // A link has no blob to load, so it never reaches the object-URL path below.
+  if (isLinkFile(file)) return <LinkPreview file={file} />;
+  return <FilePreviewArea file={file} fullText={fullText} />;
+}
+
+function FilePreviewArea({ file, fullText }: { file: ProviderFile; fullText: string | null }) {
   const [url, setUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const isText = file.mimeType.startsWith("text/");

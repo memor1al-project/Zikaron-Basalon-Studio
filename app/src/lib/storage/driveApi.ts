@@ -1,7 +1,24 @@
 // Read-only scope only — never request broader Drive access than this needs.
 const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.readonly";
 
-let cachedToken: string | null = null;
+import { DriveError, driveErrorFromGis, driveErrorFromStatus } from "./driveErrors";
+
+export { DriveError, driveErrorMessage } from "./driveErrors";
+export type { DriveErrorCode } from "./driveErrors";
+
+interface CachedToken {
+  token: string;
+  expiresAt: number;
+}
+
+let cachedToken: CachedToken | null = null;
+
+/** Refresh a minute before Google says the token dies, so a request never races the expiry. */
+const EXPIRY_MARGIN_MS = 60_000;
+
+export function clearDriveToken(): void {
+  cachedToken = null;
+}
 
 /**
  * Uses a plain Google Identity Services token client, deliberately
@@ -11,12 +28,15 @@ let cachedToken: string | null = null;
  * to transiently emit a null/changed user, which bounced the app's route
  * guards back through /sign-in. A standalone GIS token request never
  * touches the app's auth session, so it can't cause that.
+ *
+ * Google access tokens last about an hour, so the cached one carries an expiry.
  */
 export async function requestDriveAccessToken(): Promise<string> {
-  if (cachedToken) return cachedToken;
+  if (cachedToken && Date.now() < cachedToken.expiresAt) return cachedToken.token;
+  cachedToken = null;
 
   const clientId = import.meta.env.VITE_GOOGLE_OAUTH_CLIENT_ID;
-  if (!clientId) throw new Error("Google Drive isn't configured (missing VITE_GOOGLE_OAUTH_CLIENT_ID)");
+  if (!clientId) throw new DriveError("not-configured", "Google Drive isn't configured (missing VITE_GOOGLE_OAUTH_CLIENT_ID)");
 
   await waitForGoogleIdentityServices();
 
@@ -25,16 +45,17 @@ export async function requestDriveAccessToken(): Promise<string> {
     const client = window.google.accounts.oauth2.initTokenClient({
       client_id: clientId,
       scope: DRIVE_SCOPE,
-      callback: (resp: { access_token?: string; error?: string }) => {
+      callback: (resp: { access_token?: string; error?: string; expires_in?: number | string }) => {
         if (resp.error || !resp.access_token) {
-          reject(new Error(resp.error ?? "Google didn't grant Drive access"));
+          reject(driveErrorFromGis(resp.error));
           return;
         }
-        cachedToken = resp.access_token;
-        resolve(cachedToken);
+        const seconds = Number(resp.expires_in) > 0 ? Number(resp.expires_in) : 3600;
+        cachedToken = { token: resp.access_token, expiresAt: Date.now() + seconds * 1000 - EXPIRY_MARGIN_MS };
+        resolve(resp.access_token);
       },
       error_callback: (err: { type?: string }) => {
-        reject(new Error(err.type ?? "Google Drive authorization was cancelled"));
+        reject(driveErrorFromGis(err.type ?? "popup_closed"));
       },
     });
     client.requestAccessToken();
@@ -53,7 +74,7 @@ function waitForGoogleIdentityServices(): Promise<void> {
         resolve();
       } else if (Date.now() - started > 8000) {
         clearInterval(timer);
-        reject(new Error("Google's sign-in library didn't load in time"));
+        reject(new DriveError("library-timeout", "Google's sign-in library didn't load in time"));
       }
     }, 100);
   });
@@ -112,14 +133,40 @@ export function getDriveObjectUrl(fileId: string): Promise<string> {
       .then((token) => downloadDriveFile(token, fileId))
       .then((blob) => URL.createObjectURL(blob));
     objectUrlCache.set(fileId, pending);
+    // A failure must not stick: drop it so the next render tries again.
+    pending.catch(() => {
+      if (objectUrlCache.get(fileId) === pending) objectUrlCache.delete(fileId);
+    });
   }
   return pending;
 }
 
+/**
+ * Calls Drive; if the token was rejected (expired or revoked) it asks for a fresh one
+ * and retries once.
+ */
 async function driveFetch(token: string, path: string): Promise<Response> {
-  const res = await fetch(`https://www.googleapis.com/drive/v3${path}`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  if (!res.ok) throw new Error(`Google Drive request failed (${res.status})`);
+  try {
+    return await driveFetchOnce(token, path);
+  } catch (err) {
+    if (err instanceof DriveError && err.code === "expired") {
+      clearDriveToken();
+      const fresh = await requestDriveAccessToken();
+      return driveFetchOnce(fresh, path);
+    }
+    throw err;
+  }
+}
+
+async function driveFetchOnce(token: string, path: string): Promise<Response> {
+  let res: Response;
+  try {
+    res = await fetch(`https://www.googleapis.com/drive/v3${path}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  } catch {
+    throw new DriveError("network", "Couldn't reach Google Drive");
+  }
+  if (!res.ok) throw driveErrorFromStatus(res.status);
   return res;
 }
