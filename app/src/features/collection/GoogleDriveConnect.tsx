@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { downloadDriveFile, listDriveFolder, requestDriveAccessToken, type DriveItem } from "../../lib/storage/driveApi";
+import { downloadDriveFile, driveErrorMessage, listDriveFolder, requestDriveAccessToken, type DriveItem } from "../../lib/storage/driveApi";
+import { useT } from "../../i18n";
 import type { ProviderFile, StorageConnection } from "../../lib/storage/types";
 
 interface Crumb {
@@ -8,16 +9,19 @@ interface Crumb {
 }
 
 interface GoogleDriveConnectProps {
-  onSelected: (connection: StorageConnection, files: ProviderFile[], folderId: string) => void;
+  /** `fileIds` is set only when the user ticked specific files instead of taking the whole folder. */
+  onSelected: (connection: StorageConnection, files: ProviderFile[], folderId: string, fileIds?: string[]) => void;
   onCancel: () => void;
 }
 
 export function GoogleDriveConnect({ onSelected, onCancel }: GoogleDriveConnectProps) {
+  const t = useT();
+  const [selected, setSelected] = useState<Set<string>>(new Set());
   const [token, setToken] = useState<string | null>(null);
   const [connecting, setConnecting] = useState(false);
   const [loadingFolder, setLoadingFolder] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [trail, setTrail] = useState<Crumb[]>([{ id: "root", name: "My Drive" }]);
+  const [trail, setTrail] = useState<Crumb[]>([{ id: "root", name: t("My Drive") }]);
   const [items, setItems] = useState<DriveItem[]>([]);
 
   const currentFolder = trail[trail.length - 1];
@@ -28,9 +32,9 @@ export function GoogleDriveConnect({ onSelected, onCancel }: GoogleDriveConnectP
     try {
       const accessToken = await requestDriveAccessToken();
       setToken(accessToken);
-      await openFolder(accessToken, [{ id: "root", name: "My Drive" }]);
+      await openFolder(accessToken, [{ id: "root", name: t("My Drive") }]);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Couldn't connect to Google Drive.");
+      setError(driveErrorMessage(err, t));
     } finally {
       setConnecting(false);
     }
@@ -44,22 +48,38 @@ export function GoogleDriveConnect({ onSelected, onCancel }: GoogleDriveConnectP
       const { items: children } = await listDriveFolder(accessToken, folderId);
       setItems(children);
       setTrail(newTrail);
+      setSelected(new Set());
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Couldn't load that folder.");
+      setError(driveErrorMessage(err, t));
     } finally {
       setLoadingFolder(false);
     }
   }
 
-  function handleUseFolder() {
-    const fileItems = items.filter((item) => !item.isFolder);
+  function toggle(id: string) {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function handleUse() {
+    const chosen = selected.size > 0;
+    const fileItems = items.filter((item) => !item.isFolder && (!chosen || selected.has(item.id)));
     const providerFiles: ProviderFile[] = fileItems.map((item) => ({
       ref: { providerId: "google-drive", id: item.id },
       name: item.name,
       mimeType: item.mimeType,
       sizeBytes: item.sizeBytes,
     }));
-    onSelected({ providerId: "google-drive", label: currentFolder.name }, providerFiles, currentFolder.id);
+    onSelected(
+      { providerId: "google-drive", label: currentFolder.name },
+      providerFiles,
+      currentFolder.id,
+      chosen ? fileItems.map((item) => item.id) : undefined
+    );
   }
 
   if (!token) {
@@ -83,7 +103,7 @@ export function GoogleDriveConnect({ onSelected, onCancel }: GoogleDriveConnectP
           <span>
             <div style={{ fontSize: 15, fontWeight: 600 }}>Google Drive</div>
             <div style={{ fontSize: 12.5, color: "var(--ink-soft)" }}>
-              Read-only access to a folder you choose. Nothing is copied unless you import it later.
+              {t("Read-only access to a folder you choose. Nothing is copied unless you import it later.")}
             </div>
           </span>
         </div>
@@ -91,10 +111,10 @@ export function GoogleDriveConnect({ onSelected, onCancel }: GoogleDriveConnectP
         <div style={{ display: "flex", gap: 10 }}>
           <button type="button" className="btn-primary" disabled={connecting} onClick={handleConnect}>
             {connecting && <span className="spinner" />}
-            {connecting ? "Connecting..." : "Connect Google Drive"}
+            {connecting ? t("Connecting...") : t("Connect Google Drive")}
           </button>
           <button type="button" className="btn-secondary" onClick={onCancel}>
-            Cancel
+            {t("Cancel")}
           </button>
         </div>
 
@@ -143,42 +163,43 @@ export function GoogleDriveConnect({ onSelected, onCancel }: GoogleDriveConnectP
             <span className="spinner" style={{ color: "var(--accent-deep)" }} />
           </div>
         ) : items.length === 0 ? (
-          <div style={{ padding: 24, textAlign: "center", fontSize: 13, color: "var(--ink-soft)" }}>Empty folder</div>
+          <div style={{ padding: 24, textAlign: "center", fontSize: 13, color: "var(--ink-soft)" }}>{t("Empty folder")}</div>
         ) : (
-          items.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              disabled={!item.isFolder}
-              onClick={() => item.isFolder && openFolder(token, [...trail, { id: item.id, name: item.name }])}
-              style={{
-                width: "100%",
-                display: "flex",
-                alignItems: "center",
-                gap: 10,
-                padding: "10px 14px",
-                background: "transparent",
-                border: "none",
-                borderBottom: "1px solid var(--line)",
-                fontSize: 13.5,
-                textAlign: "left",
-                cursor: item.isFolder ? "pointer" : "default",
-                color: "var(--ink)",
-              }}
-            >
-              {item.isFolder ? <FolderIcon /> : <FileIcon />}
-              {item.name}
-            </button>
-          ))
+          items.map((item) =>
+            item.isFolder ? (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => openFolder(token, [...trail, { id: item.id, name: item.name }])}
+                style={rowStyle}
+              >
+                <FolderIcon />
+                {item.name}
+              </button>
+            ) : (
+              <label key={item.id} style={{ ...rowStyle, cursor: "pointer" }}>
+                <input
+                  type="checkbox"
+                  checked={selected.has(item.id)}
+                  onChange={() => toggle(item.id)}
+                  aria-label={item.name}
+                />
+                <FileIcon />
+                {item.name}
+              </label>
+            )
+          )
         )}
       </div>
 
       <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
-        <button type="button" className="btn-primary" onClick={handleUseFolder}>
-          Use this folder
+        <button type="button" className="btn-primary" onClick={handleUse}>
+          {selected.size > 0
+            ? (selected.size === 1 ? t("Add {n} selected file") : t("Add {n} selected files")).replace("{n}", String(selected.size))
+            : t("Use this whole folder")}
         </button>
         <button type="button" className="btn-secondary" onClick={onCancel}>
-          Cancel
+          {t("Cancel")}
         </button>
       </div>
 
@@ -190,6 +211,20 @@ export function GoogleDriveConnect({ onSelected, onCancel }: GoogleDriveConnectP
 // Re-exported so ConnectStep/MaterialsStep can fetch actual file bytes later
 // (e.g. when a user opens or imports a specific material).
 export { downloadDriveFile };
+
+const rowStyle: React.CSSProperties = {
+  width: "100%",
+  display: "flex",
+  alignItems: "center",
+  gap: 10,
+  padding: "10px 14px",
+  background: "transparent",
+  border: "none",
+  borderBottom: "1px solid var(--line)",
+  fontSize: 13.5,
+  textAlign: "start",
+  color: "var(--ink)",
+};
 
 function DriveIcon() {
   return (

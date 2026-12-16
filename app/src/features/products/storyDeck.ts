@@ -1,4 +1,5 @@
-import { displayName, initialsOf, lifespan, type FamilyTree } from "../familytree/familyTree";
+import { displayName, initialsOf, type FamilyTree } from "../familytree/familyTree";
+import { identity, localLifespan, type Translate } from "./localize";
 import { layoutTree, NODE_RADIUS } from "../familytree/treeLayout";
 
 /**
@@ -51,6 +52,8 @@ export interface DeckSpec {
   slides: DeckSlide[];
   /** Drawn natively as shapes, so it stays editable in PowerPoint. */
   tree?: FamilyTree;
+  /** Translator for strings the deck adds itself (the tree slide title, life years). */
+  t?: Translate;
   /** Hebrew testimony reads right-to-left; the example stories carry this per file. */
   rtl?: boolean;
 }
@@ -102,9 +105,10 @@ export async function downloadDeck(spec: DeckSpec, fileName: string): Promise<vo
     color: INK_SOFT,
     fontFace: SANS,
     align: "center",
+    rtlMode: rtl,
   });
 
-  if (spec.tree && spec.tree.people.length > 0) addTreeSlide(pptx, spec.tree);
+  if (spec.tree && spec.tree.people.length > 0) addTreeSlide(pptx, spec.tree, align, rtl, spec.t ?? identity);
 
   for (const slide of spec.slides) addContentSlide(pptx, slide, align, rtl);
 
@@ -210,10 +214,16 @@ function addContentSlide(
  * person on the slide, and so it stays sharp on a projector. Positions come from the same
  * layout the on-screen chart uses, scaled from pixels into slide inches.
  */
-function addTreeSlide(pptx: InstanceType<typeof import("pptxgenjs").default>, tree: FamilyTree) {
+function addTreeSlide(
+  pptx: InstanceType<typeof import("pptxgenjs").default>,
+  tree: FamilyTree,
+  align: "left" | "right",
+  rtl: boolean,
+  t: Translate
+) {
   const s = pptx.addSlide();
   s.background = { color: CREAM };
-  s.addText("Family", {
+  s.addText(t("Family"), {
     x: MARGIN,
     y: 0.35,
     w: SLIDE_W - MARGIN * 2,
@@ -222,6 +232,8 @@ function addTreeSlide(pptx: InstanceType<typeof import("pptxgenjs").default>, tr
     bold: true,
     color: INK,
     fontFace: SERIF,
+    align,
+    rtlMode: rtl,
   });
 
   const geometry = layoutTree(tree);
@@ -276,7 +288,7 @@ function addTreeSlide(pptx: InstanceType<typeof import("pptxgenjs").default>, tr
       valign: "middle",
     });
 
-    const years = lifespan(person);
+    const years = localLifespan(person, t);
     const label = at(x - NODE_RADIUS * 2, y + NODE_RADIUS);
     s.addText(displayName(person) + (years ? `\n${years}` : ""), {
       x: label.x,
@@ -288,6 +300,7 @@ function addTreeSlide(pptx: InstanceType<typeof import("pptxgenjs").default>, tr
       fontFace: SANS,
       align: "center",
       valign: "top",
+      rtlMode: rtl,
     });
   }
 }

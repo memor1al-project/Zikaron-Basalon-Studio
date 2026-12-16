@@ -28,7 +28,7 @@ export interface BomEntry {
   /** Path inside the archive, or null when the file couldn't be included. */
   path: string | null;
   sizeBytes: number | null;
-  source: "folder" | "external";
+  source: "folder" | "external" | "link";
   included: boolean;
   /** Why a material is listed but not included — its file wasn't reachable. */
   reason?: string;

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Navigate, Link, useSearchParams } from "react-router-dom";
 import { CollectionPageShell } from "./CollectionPageShell";
 import { useCollectionSession } from "./CollectionSessionContext";
@@ -37,6 +37,15 @@ import { MaterialDetail } from "./MaterialDetail";
 import { faceDistance, SAME_PERSON_THRESHOLD } from "./faceExtractionService";
 import type { ProviderFile } from "../../lib/storage/types";
 import { useT } from "../../i18n";
+import {
+  isLinkFile,
+  LINK_MIME,
+  linkFilesFromMetaKeys,
+  linkInfoFor,
+  linkProviderFile,
+  parseMaterialLink,
+  youtubeThumbnailUrl,
+} from "../../lib/storage/linkMaterials";
 
 const EMPTY_META: MaterialMeta = { tags: [], notes: "", connections: [] };
 
@@ -75,6 +84,10 @@ export function MaterialsStep() {
   const [initialPage, setInitialPage] = useState<number | undefined>(undefined);
 
   const [addingDrive, setAddingDrive] = useState(false);
+  const [addingLink, setAddingLink] = useState(false);
+  const [linkInput, setLinkInput] = useState("");
+  /** Link keys already handed to the session, so the rebuild effect runs once per link. */
+  const restoredLinkKeys = useRef<Set<string>>(new Set());
   const [saveError, setSaveError] = useState<string | null>(null);
   const [externalNames, setExternalNames] = useState<string[]>(() => getExternalFileNames());
   const [copying, setCopying] = useState(false);
@@ -139,7 +152,7 @@ useEffect(() => {
   async function handleRemoveMaterial(key: string, name: string) {
     try {
       await removeMaterial(connection, user.uid, key, name);
-      if (connection?.providerId === "local") await forgetLocalFile(idFromKey(key));
+      if (connection?.providerId === "local" && !key.startsWith("link_")) await forgetLocalFile(idFromKey(key));
       setRemoved((prev) => new Set(prev).add(key));
       setRemovedList((prev) => [...prev.filter((r) => r.key !== key), { key, name }]);
       setMissing((prev) => prev.filter((m) => m.key !== key));
@@ -168,6 +181,31 @@ useEffect(() => {
     } catch (err) {
       setSaveError(err instanceof Error ? `${t("Couldn't restore")}: ${err.message}` : t("Couldn't restore material"));
     }
+  }
+
+  /** Adds a material that lives on the web, e.g. a testimony on YouTube. */
+  async function handleAddLink() {
+    const info = parseMaterialLink(linkInput);
+    if (!info) return;
+    const file = linkProviderFile(info);
+    const key = metaKeyFor(file.ref);
+    // Adding back a link that was removed earlier should bring it back, not stay hidden.
+    if (removed.has(key)) await handleRestoreMaterial(key);
+    restoredLinkKeys.current.add(key);
+    addFiles([file]);
+    setAddingLink(false);
+    setLinkInput("");
+    await saveMeta(connection, user.uid, key, file.name, metas[key] ?? EMPTY_META, {
+      source: "link",
+      origin: info.url,
+    }).catch((err) =>
+      setSaveError(
+        err instanceof Error
+          ? `${t('Couldn\'t save "{name}"').replace("{name}", file.name)}: ${err.message}`
+          : t("Couldn't save changes")
+      )
+    );
+    setMetas((prev) => (prev[key] ? prev : { ...prev, [key]: EMPTY_META }));
   }
 
   /** Adds a whole second folder, which is what gives outside materials a real location. */
@@ -205,7 +243,8 @@ useEffect(() => {
         setFlushing(`Saving ${index} of ${visibleFiles.length}...`);
 
         const key = metaKeyFor(file.ref);
-        const external = isExternalId(file.ref.id);
+        const linked = isLinkFile(file);
+        const external = !linked && isExternalId(file.ref.id);
         await saveMeta(
           connection,
           user.uid,
@@ -214,8 +253,10 @@ useEffect(() => {
           // Existing metadata, never EMPTY_META over the top of real tags and notes.
           metas[key] ?? EMPTY_META,
           {
-            source: external ? "external" : "folder",
-            origin: external
+            source: linked ? "link" : external ? "external" : "folder",
+            origin: linked
+              ? file.ref.id
+              : external
               ? file.name.includes("/")
                 ? file.name.split("/")[0]
                 : "another folder on this device"
@@ -281,6 +322,17 @@ useEffect(() => {
       // metadata that is never going to arrive.
       .finally(() => setMetasLoaded(true));
   }, [connection, user.uid, t]);
+
+  // Links have no folder to scan, so they come back from the keys the metadata store holds.
+  useEffect(() => {
+    if (!metasLoaded) return;
+    const fresh = linkFilesFromMetaKeys(Object.keys(metas)).filter(
+      (file) => !restoredLinkKeys.current.has(metaKeyFor(file.ref))
+    );
+    if (fresh.length === 0) return;
+    for (const file of fresh) restoredLinkKeys.current.add(metaKeyFor(file.ref));
+    addFiles(fresh);
+  }, [metas, metasLoaded, addFiles]);
 
   useEffect(() => {
     let cancelled = false;
@@ -350,7 +402,8 @@ useEffect(() => {
         const present = new Set(files.map((f) => metaKeyFor(f.ref)));
         setMissing(
           records
-            .filter((r) => !present.has(r.key))
+            // Links have no file to be missing; they're rebuilt from the records themselves.
+            .filter((r) => !present.has(r.key) && !r.key.startsWith("link_"))
             .map((r) => ({
               key: r.key,
               name: r.name,
@@ -459,10 +512,11 @@ useEffect(() => {
   async function handleSaveMeta(file: ProviderFile, meta: MaterialMeta) {
     const key = metaKeyFor(file.ref);
     try {
-      const isExternal = isExternalId(file.ref.id);
+      const isLink = isLinkFile(file);
+      const isExternal = !isLink && isExternalId(file.ref.id);
       await saveMeta(connection, user.uid, key, file.name, meta, {
-        source: isExternal ? "external" : "folder",
-        origin: isExternal ? "another folder on this device" : "",
+        source: isLink ? "link" : isExternal ? "external" : "folder",
+        origin: isLink ? file.ref.id : isExternal ? "another folder on this device" : "",
       });
       setSaveError(null);
     } catch (err) {
@@ -795,6 +849,16 @@ useEffect(() => {
             </div>
           ))}
 
+          {!query && (
+            <button type="button" className="option-card" style={AddTileStyle} onClick={() => setAddingLink(true)}>
+              <PlusIcon />
+              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--ink-soft)" }}>{t("Add a link")}</span>
+              <span style={{ fontSize: 10.5, color: "var(--ink-soft)", textAlign: "center", lineHeight: 1.4 }}>
+                {t("A YouTube video or web page")}
+              </span>
+            </button>
+          )}
+
           {!query && connection.providerId === "local" && (
             <>
               <label
@@ -831,6 +895,18 @@ useEffect(() => {
             </button>
           )}
         </div>
+      )}
+
+      {addingLink && (
+        <AddLinkDialog
+          value={linkInput}
+          onChange={setLinkInput}
+          onAdd={() => void handleAddLink()}
+          onCancel={() => {
+            setAddingLink(false);
+            setLinkInput("");
+          }}
+        />
       )}
 
       {removedList.length > 0 && (
@@ -1004,7 +1080,11 @@ function MaterialCard({ file, meta, onOpen }: { file: ProviderFile; meta: Materi
   const t = useT();
   const kind = kindFor(file.mimeType);
   const isImage = file.mimeType.startsWith("image/");
-  const [thumbnailUrl, setThumbnailUrl] = useState<string | null>(null);
+  const linkThumbnail = (() => {
+    const info = linkInfoFor(file);
+    return info?.youtubeId ? youtubeThumbnailUrl(info.youtubeId) : null;
+  })();
+  const [thumbnailUrl, setThumbnailUrl] = useState<string | null>(linkThumbnail);
 
   useEffect(() => {
     if (!isImage) return;
@@ -1086,7 +1166,98 @@ function MaterialCard({ file, meta, onOpen }: { file: ProviderFile; meta: Materi
   );
 }
 
+function AddLinkDialog({
+  value,
+  onChange,
+  onAdd,
+  onCancel,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  onAdd: () => void;
+  onCancel: () => void;
+}) {
+  const t = useT();
+  const info = parseMaterialLink(value);
+  const invalid = value.trim() !== "" && !info;
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={t("Add a link")}
+      style={{
+        position: "fixed",
+        inset: 0,
+        background: "rgba(0,0,0,0.35)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: 16,
+        zIndex: 50,
+      }}
+      onClick={onCancel}
+    >
+      <form
+        onClick={(e) => e.stopPropagation()}
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (info) onAdd();
+        }}
+        style={{
+          background: "var(--card)",
+          borderRadius: 14,
+          padding: 22,
+          width: "100%",
+          maxWidth: 460,
+          display: "flex",
+          flexDirection: "column",
+          gap: 12,
+        }}
+      >
+        <h2 style={{ fontSize: 18 }}>{t("Add a link")}</h2>
+        <p style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.5 }}>
+          {t("Paste a link to a YouTube video or any web page — for example a recorded testimony.")}
+        </p>
+        <input
+          type="url"
+          dir="ltr"
+          autoFocus
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder="https://www.youtube.com/watch?v=..."
+          aria-label={t("Link address")}
+          aria-invalid={invalid}
+          style={{ padding: "10px 12px", fontSize: 14, borderRadius: 8, border: "1px solid var(--line)" }}
+        />
+        {invalid && (
+          <p role="alert" style={{ fontSize: 12.5, color: "var(--accent-deep)" }}>
+            {t("That doesn't look like a web link. It should start with http:// or https://, or be a website address.")}
+          </p>
+        )}
+        <div style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}>
+          <button type="button" className="btn-secondary" onClick={onCancel}>
+            {t("Cancel")}
+          </button>
+          <button type="submit" className="btn-primary" disabled={!info}>
+            {t("Add")}
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
+function LinkIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--accent-deep)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
+      <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+    </svg>
+  );
+}
+
 function kindFor(mimeType: string): { label: string; bg: string; icon: React.ReactNode } {
+  if (mimeType === LINK_MIME) return { label: "Link", bg: "var(--bg-cream-2)", icon: <LinkIcon /> };
   if (mimeType.startsWith("image/")) return { label: "Photo", bg: "var(--sage-soft)", icon: <PhotoIcon /> };
   if (mimeType.startsWith("audio/")) return { label: "Audio", bg: "var(--bg-cream-2)", icon: <AudioIcon /> };
   if (mimeType.startsWith("video/")) return { label: "Video", bg: "var(--bg-cream-2)", icon: <VideoIcon /> };

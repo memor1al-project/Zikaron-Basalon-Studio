@@ -4,14 +4,19 @@ import { ExampleTabs } from "./ExampleTabs";
 import { chaptersForVideo, storyForVideo } from "../testimony/exampleChapters";
 import { ExampleStoryPanel } from "../testimony/ExampleStoryPanel";
 import { colorFor } from "../testimony/chapterColors";
-import { exampleArticle } from "./exampleArticle";
+import { exampleArticleHtml } from "./exampleArticle";
 import { exampleDeck } from "./exampleDeck";
 import { downloadDeck } from "../products/storyDeck";
 import { ArticleIcon, BookletIcon, DeckIcon, ProductsCard } from "../products/ProductsCard";
-import { downloadText, fileStem, printAsBooklet, type StoryProduct } from "../products/storyProducts";
+import { downloadHtml, fileStem, printAsBooklet, type StoryProduct } from "../products/storyProducts";
 import type { TestimonySegment } from "../testimony/types";
 import testimonies from "./exampleTestimonies.json";
 import { useT } from "../../i18n";
+import he from "../../i18n/locales/he.json";
+
+const hebrew = he as Record<string, string>;
+/** Fixed strings around an example follow the example's own language, not the page's. */
+const toHebrew = (text: string) => hebrew[text] ?? text;
 
 interface Testimony {
   id: string;
@@ -45,28 +50,29 @@ export function ExampleStoryPage() {
     );
   }
 
+  const exampleT = story?.dir === "rtl" ? toHebrew : (text: string) => text;
   const products: StoryProduct[] = story
     ? [
         {
           id: "booklet",
-          label: "Keepsake booklet",
-          hint: "This worked example as a printable PDF.",
+          label: t("Keepsake booklet"),
+          hint: t("This worked example as a printable PDF."),
           icon: <BookletIcon />,
           run: () => printAsBooklet(`${story.title} — Zikaron BaSalon`),
         },
         {
           id: "deck",
-          label: "Presentation",
-          hint: "A PowerPoint running order, to see how an evening would be built.",
+          label: t("Presentation"),
+          hint: t("A PowerPoint running order, to see how an evening would be built."),
           icon: <DeckIcon />,
-          run: () => downloadDeck(exampleDeck(story, video.url), `${fileStem(story.title)}.pptx`),
+          run: () => downloadDeck(exampleDeck(story, video.url, exampleT), `${fileStem(story.title)}.pptx`),
         },
         {
           id: "article",
-          label: "Article",
-          hint: "The questions and answers as text, with a link back to the recording.",
+          label: t("Article"),
+          hint: t("The questions and answers as a web page that opens in any browser, with a link back to the recording."),
           icon: <ArticleIcon />,
-          run: () => downloadText(`${fileStem(story.title)}.md`, exampleArticle(story, video.url)),
+          run: () => downloadHtml(`${fileStem(story.title)}.html`, exampleArticleHtml(story, video.url, exampleT)),
         },
       ]
     : [];
@@ -89,8 +95,8 @@ export function ExampleStoryPage() {
       </div>
 
       <ProductsCard
-        title="Make something from this story"
-        subtitle="The same two products a family gets from their own story, so a host can see what they'd end up with."
+        title={t("Make something from this story")}
+        subtitle={t("The same products a family gets from their own story, so a host can see what they'd end up with.")}
         products={products}
       />
 

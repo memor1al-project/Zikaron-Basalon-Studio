@@ -1,38 +1,59 @@
 import type { ExampleStoryFile } from "../testimony/types";
+import { toHtml, toMarkdown, type ArticleBlock } from "../products/articleModel";
+import { identity, type Translate } from "../products/localize";
 
 /**
- * A worked example as Markdown.
+ * A worked example as a structured article.
  *
  * Unanswered questions are carried through as unanswered rather than dropped, for the
  * same reason the on-screen panel shows them: a recording genuinely can't supply a birth
  * name or a date, and those gaps are what tell a family which parts only they can fill in.
  * An article that silently omitted them would read as a complete story and teach the
  * opposite lesson.
+ *
+ * The story's own text stays in its own language; `t` only translates the fixed strings
+ * around it, and should be Hebrew when the story is.
  */
-export function exampleArticle(story: ExampleStoryFile, sourceUrl: string): string {
-  const out: string[] = [`# ${story.title}`, ""];
+export function exampleArticleBlocks(story: ExampleStoryFile, sourceUrl: string, t: Translate = identity): ArticleBlock[] {
+  const out: ArticleBlock[] = [{ kind: "h1", text: story.title }];
   out.push(
-    "*A worked example from Zikaron BaSalon's testimony archive — the Collection Wizard's own questions, answered from a real recording.*",
-    "",
-    `Source: ${sourceUrl}`,
-    ""
+    {
+      kind: "note",
+      text: t(
+        "A worked example from Zikaron BaSalon's testimony archive — the Collection Wizard's own questions, answered from a real recording."
+      ),
+    },
+    { kind: "p", text: `${t("Source:")} ${sourceUrl}` }
   );
 
   for (const section of story.sections) {
-    out.push(`## ${section.title}`, "");
+    out.push({ kind: "h2", text: section.title });
     for (const answer of section.answers) {
-      out.push(`**${answer.label}**`, "");
-      out.push(answer.answer.trim() || "_Not addressed in this recording._", "");
+      out.push({ kind: "question", text: answer.label });
+      const text = answer.answer.trim();
+      out.push(text ? { kind: "p", text } : { kind: "note", text: t("Not addressed in this recording.") });
     }
   }
 
   if (story.events.length > 0) {
-    out.push("## Moments", "");
+    out.push({ kind: "h2", text: t("Moments") });
     for (const event of story.events) {
-      out.push(`### ${event.title}${event.when ? ` — ${event.when}` : ""}`, "");
-      if (event.description) out.push(event.description, "");
+      out.push({ kind: "h3", text: `${event.title}${event.when ? ` — ${event.when}` : ""}` });
+      if (event.description) out.push({ kind: "p", text: event.description });
     }
   }
 
-  return out.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n";
+  return out;
+}
+
+export function exampleArticle(story: ExampleStoryFile, sourceUrl: string, t: Translate = identity): string {
+  return toMarkdown(exampleArticleBlocks(story, sourceUrl, t));
+}
+
+export function exampleArticleHtml(story: ExampleStoryFile, sourceUrl: string, t: Translate = identity): string {
+  return toHtml(exampleArticleBlocks(story, sourceUrl, t), {
+    title: story.title,
+    lang: story.language || (story.dir === "rtl" ? "he" : "en"),
+    dir: story.dir,
+  });
 }

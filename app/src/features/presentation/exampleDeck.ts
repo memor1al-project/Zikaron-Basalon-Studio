@@ -1,5 +1,6 @@
 import type { DeckSlide, DeckSpec } from "../products/storyDeck";
 import type { ExampleStoryFile } from "../testimony/types";
+import { fill, identity, type Translate } from "../products/localize";
 
 /**
  * A worked example as a deck.
@@ -10,7 +11,7 @@ import type { ExampleStoryFile } from "../testimony/types";
  * couldn't answer goes on a closing slide instead, because that gap is the point of the
  * worked example — it's what a family has to bring themselves.
  */
-export function exampleDeck(story: ExampleStoryFile, sourceUrl: string): DeckSpec {
+export function exampleDeck(story: ExampleStoryFile, sourceUrl: string, t: Translate = identity): DeckSpec {
   const slides: DeckSlide[] = [];
   let unanswered = 0;
 
@@ -37,22 +38,27 @@ export function exampleDeck(story: ExampleStoryFile, sourceUrl: string): DeckSpe
 
   if (unanswered > 0) {
     slides.push({
-      title: "What a recording can't say",
+      title: t("What a recording can't say"),
       bullets: [
         {
-          text: `${unanswered} of ${countQuestions(story)} questions go unanswered here — names, dates, and why this story matters to the family telling it. Those are the parts only they can fill in.`,
+          text: fill(
+            t,
+            "{unanswered} of {total} questions go unanswered here — names, dates, and why this story matters to the family telling it. Those are the parts only they can fill in.",
+            { unanswered, total: countQuestions(story) }
+          ),
         },
       ],
-      notes: `Source: ${sourceUrl}`,
+      notes: `${t("Source:")} ${sourceUrl}`,
     });
   }
 
   return {
     title: story.title,
-    subtitle: "A worked example from Zikaron BaSalon's testimony archive",
+    subtitle: t("A worked example from Zikaron BaSalon's testimony archive"),
     footer: sourceUrl,
     slides,
     rtl: story.dir === "rtl",
+    t,
   };
 }
 

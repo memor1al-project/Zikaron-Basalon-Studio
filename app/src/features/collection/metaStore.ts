@@ -109,7 +109,7 @@ export async function saveMeta(
   key: string,
   name: string,
   meta: MaterialMeta,
-  provenance?: { source: "folder" | "external"; origin: string }
+  provenance?: { source: "folder" | "external" | "link"; origin: string }
 ): Promise<void> {
   if (metaStoreKindFor(connection) === "local-file") {
     await saveLocalMaterialMeta(key, name, meta, provenance);

@@ -1,6 +1,6 @@
 import { initializeApp } from "firebase/app";
-import { getAuth, type Auth } from "firebase/auth";
-import { getFirestore, type Firestore } from "firebase/firestore";
+import { connectAuthEmulator, getAuth, type Auth } from "firebase/auth";
+import { connectFirestoreEmulator, getFirestore, type Firestore } from "firebase/firestore";
 import { getStorage, type FirebaseStorage } from "firebase/storage";
 
 // Values come from Firebase Hosting's auto-injected config in production;
@@ -28,4 +28,12 @@ if (firebaseConfigured) {
   auth = getAuth(firebaseApp);
   db = getFirestore(firebaseApp);
   storage = getStorage(firebaseApp);
+
+  // Only when the build was started with VITE_USE_EMULATORS=1 (the Playwright @emulator
+  // specs do this — see app/README.md, Testing). Vite replaces the variable at build time,
+  // so a normal production build drops this branch entirely.
+  if (import.meta.env.VITE_USE_EMULATORS === "1") {
+    connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+    connectFirestoreEmulator(db, "127.0.0.1", 8080);
+  }
 }
