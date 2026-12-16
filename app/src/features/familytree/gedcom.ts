@@ -21,7 +21,9 @@ import { nextId, type FamilyTree, type Sex, type TreePerson, type TreeUnion } fr
 function splitLine(line: string): { level: number; tag: string; value: string } | null {
   const m = line.match(/^(\d+)\s+(?:@\w+@\s+)?(\S+)(?:\s(.*))?$/);
   if (!m) return null;
-  return { level: parseInt(m[1], 10), tag: m[2], value: (m[3] ?? "").trim() };
+  const raw = m[3] ?? "";
+  // CONC appends its value exactly as written (after the one delimiter space), so keep its whitespace.
+  return { level: parseInt(m[1], 10), tag: m[2], value: m[2] === "CONC" ? raw : raw.trim() };
 }
 
 export function parseGedcom(text: string): FamilyTree {
@@ -32,7 +34,7 @@ export function parseGedcom(text: string): FamilyTree {
   const records = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split(/\n(?=0\s+@)/);
 
   for (const record of records) {
-    const lines = record.split("\n").map((l) => l.trim()).filter(Boolean);
+    const lines = record.split("\n").map((l) => l.trimStart()).filter((l) => l.trim());
     if (!lines.length) continue;
 
     const id = lines[0].match(/@([^@]+)@/)?.[1];

@@ -202,7 +202,7 @@ export function StorySectionPage() {
             {saving && <span className="spinner" />}
             {saving ? t("Saving...") : t("Save")}
           </button>
-          {savedAt && <span style={{ fontSize: 12.5, color: "var(--ink-soft)" }}>Saved.</span>}
+          {savedAt && <span style={{ fontSize: 12.5, color: "var(--ink-soft)" }}>{t("Saved.")}</span>}
         </div>
         <div style={{ display: "flex", gap: 10 }}>
           {prevSection && (

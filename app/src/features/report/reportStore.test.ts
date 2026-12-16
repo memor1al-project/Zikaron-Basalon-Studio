@@ -134,10 +134,16 @@ describe("DOM helpers", () => {
   // tag segment and "#id", giving "#s > section > ul > li" - which asks for a <section> *inside*
   // #s and matches nothing. reportStore.ts selectorFor(): the `parts.unshift(seg)` before the
   // `if (cur.id)` branch should be skipped (or the id used instead of seg).
-  it.fails("selectorFor anchors at the nearest ancestor with an id and still finds the element", () => {
+  it("selectorFor anchors at the nearest ancestor with an id and still finds the element", () => {
     document.body.innerHTML = `<section id="s"><ul><li>1</li><li>2</li></ul></section>`;
     const li = document.querySelectorAll("li")[1];
     expect(document.querySelector(selectorFor(li))).toBe(li);
+  });
+
+  it("selectorFor round-trips for nested elements without ids", () => {
+    document.body.innerHTML = `<main><div><p>a</p><p class="x y"><span>b</span><span>c</span></p></div></main>`;
+    const target = document.querySelectorAll("span")[1];
+    expect(document.querySelector(selectorFor(target))).toBe(target);
   });
 
   it("labelFor describes elements for humans", () => {

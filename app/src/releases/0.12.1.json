@@ -1,0 +1,14 @@
+{
+  "version": "0.12.1",
+  "date": "2026-12-16",
+  "title": "Email sign-in works",
+  "changes": [
+    "The emailed sign-in link now signs you in. Opened on another device, it asks for your email address first. An expired or already-used link says so and offers a new one.",
+    "The sign-in page is in Hebrew on the Hebrew site.",
+    "A new family's first visit to their profile no longer fails with a permissions error before their story is saved.",
+    "Removing a material also removes the text extracted from it, so it doesn't come back when the material is restored.",
+    "Where a browser can't open a folder directly, two photos with the same name in different subfolders are both kept.",
+    "Family trees imported from GEDCOM keep the space where a long note continues on a new line.",
+    "The \"Saved.\" note on story pages is translated."
+  ]
+}

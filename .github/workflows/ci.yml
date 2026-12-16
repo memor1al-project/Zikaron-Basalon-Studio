@@ -87,16 +87,16 @@ jobs:
         working-directory: app
         run: npm run test:e2e
 
-      # The signed-in wizard, against the local Auth and Firestore emulators. exec starts them,
+      # The signed-in wizard, email-link sign-in and the story rules, against the local Auth and Firestore emulators. exec starts them,
       # runs the command, and shuts them down; "demo-" project ids never reach real Firebase.
-      - name: Playwright (wizard, Firebase emulators)
+      - name: Playwright (signed in, Firebase emulators)
         working-directory: app
         env:
           E2E_EMULATORS: "1"
         run: |
           npm install --global firebase-tools
           firebase emulators:exec --config ../firebase.emulators.json --only auth,firestore \
-            --project demo-zikaron "npx playwright test wizard.emulator"
+            --project demo-zikaron "npx playwright test .emulator.spec"
 
       - name: Upload Playwright report
         if: failure()

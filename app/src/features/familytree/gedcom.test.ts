@@ -65,7 +65,7 @@ describe("parseGedcom", () => {
   // BUG: GEDCOM CONC values keep any whitespace after the single delimiter space, but both the
   // record split (l.trim()) and splitLine (value.trim()) discard it, so "2 CONC  continued"
   // glues words together. See gedcom.ts parseIndividual / splitLine.
-  it.fails("preserves the leading space of a CONC value", () => {
+  it("preserves the leading space of a CONC value", () => {
     expect(tree.people[0].note).toBe("First line\nSecond line continued");
   });
 

@@ -157,6 +157,11 @@ export function selectorFor(el: Element): string {
   const parts: string[] = [];
   let cur: Element | null = el;
   while (cur && cur !== document.body && parts.length < 8) {
+    // An ancestor with an id is a complete anchor on its own; descend from it.
+    if (cur.id) {
+      parts.unshift(`#${CSS.escape(cur.id)}`);
+      return parts.join(" > ");
+    }
     let seg = cur.tagName.toLowerCase();
     const classes = Array.from(cur.classList).filter((c) => !c.startsWith("issue-"));
     if (classes.length) seg += "." + classes.slice(0, 2).map((c) => CSS.escape(c)).join(".");
@@ -168,10 +173,6 @@ export function selectorFor(el: Element): string {
     }
     parts.unshift(seg);
 
-    if (cur.id) {
-      parts.unshift(`#${CSS.escape(cur.id)}`);
-      return parts.join(" > ");
-    }
     cur = cur.parentElement;
   }
   return parts.join(" > ");

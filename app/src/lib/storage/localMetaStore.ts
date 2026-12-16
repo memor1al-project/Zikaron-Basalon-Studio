@@ -357,7 +357,7 @@ async function removeLocalMaterialImpl(key: string, name: string): Promise<void>
          removed = 1, tags = NULL, notes = NULL, location = NULL,
          location_lat = NULL, location_lon = NULL, connections = NULL,
          ai_summary = NULL, ai_timeline = NULL, ai_story = NULL, faces = NULL,
-         ai_transcript = NULL, ai_chapters = NULL, thumbnail = NULL,
+         ai_transcript = NULL, ai_chapters = NULL, thumbnail = NULL, extracted_text = NULL,
          updated_at = ?
        WHERE key = ?`,
       [new Date().toISOString(), key]

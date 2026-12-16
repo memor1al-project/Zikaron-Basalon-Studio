@@ -8,10 +8,11 @@ session, machine or agent restart. `lead.md` is the one-page view; the other fil
 | File | Agent | Model | Owns (files) | State |
 |---|---|---|---|---|
 | [lead.md](lead.md) | lead (main session) | Opus | coordination, `index.css`, `he.json` merge, docs | active |
-| [drive-connect.md](drive-connect.md) | `drive-connect` | Sonnet | Drive API, Drive picker, connect step, story persistence | see file |
-| [link-materials.md](link-materials.md) | `link-materials` | Sonnet | link/YouTube materials, materials grid, material detail | see file |
-| [products-i18n.md](products-i18n.md) | `products-i18n` | Sonnet | deck, article, booklet, products card | see file |
-| [test-coverage.md](test-coverage.md) | `test-coverage` | Sonnet | unit tests for untouched modules, coverage, Playwright e2e, CI | see file |
+| [drive-connect.md](drive-connect.md) | `drive-connect` | Sonnet | Drive API, Drive picker, connect step, story persistence | done |
+| [link-materials.md](link-materials.md) | `link-materials` | Sonnet | link/YouTube materials, materials grid, material detail | done |
+| [products-i18n.md](products-i18n.md) | `products-i18n` | Sonnet | deck, article, booklet, products card | done |
+| [test-coverage.md](test-coverage.md) | `test-coverage` | Sonnet | unit tests for untouched modules, coverage, Playwright e2e, CI | done |
+| [small-fixes.md](small-fixes.md) | `small-fixes` | Sonnet | GEDCOM CONC, `selectorFor`, `AppSidebar` links, "Saved." | done |
 
 ## Every file has the same sections
 1. **Goal**: what "done" means for this agent.

@@ -50,7 +50,7 @@ results do not depend on it. Reports and traces land in `playwright-report/` and
 ### The signed-in wizard (Firebase emulators)
 
 The collection wizard sits behind Firebase Auth and Firestore, so its specs
-(`e2e/wizard.emulator.spec.ts`, tagged `@emulator`) run against the local emulators and are
+(`e2e/*.emulator.spec.ts`, tagged `@emulator`: the wizard, email-link sign-in and the story rules) run against the local emulators and are
 skipped unless `E2E_EMULATORS=1`.
 
 ```

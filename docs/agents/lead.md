@@ -18,17 +18,17 @@ documented so any session can continue it.
 - [x] Full pipeline green: `npx tsc -b && npm run lint && npm run test:coverage && npm run test:e2e && npm run build`
 - [x] Release note in `app/src/releases/` (0.12.0)
 - [x] Commit, push, open PR (user authorized 2026-12-16)
-- [ ] Fix the source bugs the test-coverage agent found (Discoveries below); each has an `it.fails` / `test.fail`
-      or a note
+- [x] Fix the source bugs the test-coverage agent found (2026-12-16, PR `fix/email-link-sign-in`)
 - [ ] Feedback 6: someone at Zikaron BaSalon reviews the interview question wording
 
 ## Status
-All four agents merged. Pipeline green on 2026-12-16: tsc clean, lint 0 errors, 46 files / 413 tests + 3 expected
-fails, coverage statements 47.6% / branches 39.0% / functions 40.0% / lines 47.7% (from 0), e2e 20 public + 8
-emulator specs pass, build OK. Committed on `fix/first-user-feedback` and opened as a PR.
+PR #1 (`fix/first-user-feedback`) merged 2026-12-16. The follow-up branch `fix/email-link-sign-in` fixes every source
+bug found by the tests (see Log). Pipeline green on it: tsc clean, lint 0 errors, 49 files / 445 tests, 0 expected
+fails, lines 50.3%; e2e 20 public + 13 emulator specs; build OK. The user asked for it to be merged once CI is green.
 
-**Exact next step:** watch the PR's CI (the new `e2e` job has not run on GitHub yet). Merge it once green (user authorized
-2026-12-16). Then work through the remaining source bugs in Discoveries.
+**Exact next step:** nothing is in progress. Open items: feedback 6 (someone at the organisation reviews the
+interview question wording); raise coverage on the 0% files listed in [test-coverage.md](test-coverage.md)
+(`IssueReporter`, `ProfilePage`, `CatalogPage`, AI services).
 
 ## Discoveries
 - There were no tests at all before 2026-12-16. CI only ran type-check, build and lint.
@@ -38,12 +38,14 @@ emulator specs pass, build OK. Committed on `fix/first-user-feedback` and opened
   test-coverage.md for what was found).
 - The CSP in `firebase.json` already allows `youtube-nocookie.com` frames and `i.ytimg.com` images, so link
   materials need no CSP change.
-- Source bugs found by `test-coverage` (not fixed, see [test-coverage.md](test-coverage.md)):
-  GEDCOM `CONC` loses a leading space (`gedcom.ts:125`); `reportStore.selectorFor` emits an unmatched selector;
-  `removeLocalMaterialImpl` keeps `extracted_text`; `completeEmailSignInIfPresent` is never called (email-link
-  sign-in does nothing); nested `<a>` in `AppSidebar`; `firestore.rules` `get()` on a missing parent story doc gives
-  "Null value error" on `/profile`; the "Saved." note in `StorySectionPage.tsx:205` isn't translated. (The Hebrew
-  gaps in the example story and its exports were fixed 2026-12-16.)
+- Source bugs found by `test-coverage` ([test-coverage.md](test-coverage.md)): all fixed on 2026-12-16 except the
+  `quoteLocator.markersForPage` overlap rule, kept as documented behaviour because what it should do is a judgement
+  call. Also fixed then: `registerLocalFiles` keyed fallback files by bare name, so same-named files in different
+  subfolders overwrote each other (flagged by `drive-connect`).
+- Email-link sign-in needs the Email/Password provider's "Email link" option enabled in the Firebase console and the
+  hosting domain in Auth's authorised domains. That is console configuration: not checked from here.
+- The emulator e2e specs must run on one worker: each test wipes the shared emulator, so parallel files delete each
+  other's users (`playwright.config.ts`).
 - This drive writes `._*` AppleDouble stubs. Vitest, Playwright and the i18n catalog ignore them; before
   `npx tsc -b` run `find app/src app/e2e -name '._*' -delete`.
 - The firestore emulator needs Java 21: `JAVA_HOME=/opt/homebrew/opt/openjdk@21`.
@@ -70,3 +72,10 @@ emulator specs pass, build OK. Committed on `fix/first-user-feedback` and opened
   `ExampleStoryPanel` now pass section titles and questions through `t`; "Watch from {time}" translated;
   `languageTag()` maps "Hebrew" to `he`. Removed the two `test.fail()` markers; 421 tests, lines 48.1%. User asked
   to merge PR #1 once green.
+- 2026-12-16: user asked to fix email-link sign-in, then "fix everything, test, document, merge". Lead (Opus):
+  email-link completion in `SignIn.tsx` + `useAuth.ts` (same browser, other device with address check, used/expired
+  link, URL cleaned, StrictMode-safe), sign-in page translated (18 strings); `firestore.rules` story reads no longer
+  error before the story exists; removal clears `extracted_text`; fallback files keyed by path. `small-fixes`
+  (Sonnet, [small-fixes.md](small-fixes.md)): GEDCOM CONC, `selectorFor`, nested `<a>` in `AppSidebar`, "Saved.".
+  New `e2e/auth.emulator.spec.ts` (email link x4, rules). 445 unit tests, 0 expected fails, lines 50.3%; e2e 20 public
+  + 13 emulator. Release 0.12.1.
