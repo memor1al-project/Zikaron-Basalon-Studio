@@ -1,4 +1,4 @@
 {
-  "build": 22,
+  "build": 23,
   "note": "Incremented by scripts/release.mjs on every deploy. Committed, so the number is shared rather than per-machine."
 }
